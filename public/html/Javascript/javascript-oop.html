@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="JavaScript OOP in detail: objects, prototypes, ES6 classes, encapsulation, inheritance, polymorphism, abstraction, and composition — with illustrations.">
+    <title>JavaScript OOP - Complete Guide</title>
+    <link rel="stylesheet" href="/css/docs.css">
+</head>
+<body>
+    <div class="mobile-toggle" onclick="toggleSidebar()">☰ Menu</div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">🏗️ JavaScript OOP</div>
+        </div>
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Start</div>
+            <div class="sidebar-links">
+                <a href="#what" class="sidebar-link">What is OOP in JS?</a>
+                <a href="#pillars" class="sidebar-link">Four Pillars</a>
+                <a href="#classes-objects" class="sidebar-link">Classes &amp; Objects</a>
+            </div>
+        </div>
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">How JS Really Does It</div>
+            <div class="sidebar-links">
+                <a href="#constructors" class="sidebar-link">Constructors</a>
+                <a href="#prototypes" class="sidebar-link">Prototype Chain</a>
+                <a href="#class-sugar" class="sidebar-link">class vs prototype</a>
+                <a href="#es6-classes" class="sidebar-link">ES6 Classes</a>
+            </div>
+        </div>
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">The Pillars in JS</div>
+            <div class="sidebar-links">
+                <a href="#encapsulation" class="sidebar-link">Encapsulation</a>
+                <a href="#inheritance" class="sidebar-link">Inheritance</a>
+                <a href="#polymorphism" class="sidebar-link">Polymorphism</a>
+                <a href="#abstraction" class="sidebar-link">Abstraction</a>
+                <a href="#composition" class="sidebar-link">Composition</a>
+            </div>
+        </div>
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Details</div>
+            <div class="sidebar-links">
+                <a href="#static" class="sidebar-link">Static Members</a>
+                <a href="#this-keyword" class="sidebar-link">this in Methods</a>
+                <a href="#cheatsheet" class="sidebar-link">Cheat Sheet</a>
+            </div>
+        </div>
+    </aside>
+
+    <div class="container">
+        <header>
+            <h1>🏗️ JavaScript Object-Oriented Programming</h1>
+            <p>Prototypes, ES6 classes, the four pillars, private fields, and composition — illustrated, with the machinery that class syntax sits on.</p>
+        </header>
+
+        <section id="what">
+            <h2>What is OOP in JavaScript?</h2>
+            <p><span class="highlight">JavaScript is prototype-based</span>, then got <code>class</code> syntax in ES6. A <strong>class</strong> is still a function. An <strong>object</strong> is a bag of properties with a hidden link (<code>[[Prototype]]</code>) to another object. Methods are usually shared on that prototype so every instance does not carry its own copy.</p>
+            <p>You can write OOP with object literals, constructor functions, or <code>class</code>. Production code almost always uses <code>class</code>. You still need the prototype model to debug <code>this</code>, <code>instanceof</code>, and “where did this method come from?”</p>
+
+            <div class="illustration">
+                <img src="/images/oop/oop-class-vs-object.jpg" alt="A User class blueprint next to three User instances with their own name and email" loading="lazy">
+                <div class="illustration-caption"><strong>Same idea as Python or Java.</strong> The class is the recipe. <code>new User("Alice")</code> bakes one object. Each instance has its own data; <code>greet()</code> is shared.</div>
+            </div>
+
+            <div class="grid-3">
+                <div class="feature-card card-orange">
+                    <h4>Prototype OOP</h4>
+                    <p>Objects inherit from objects. There is no separate “class world” at runtime.</p>
+                </div>
+                <div class="feature-card card-blue">
+                    <h4>class syntax</h4>
+                    <p>Cleaner constructors, <code>extends</code>, <code>#private</code>, and <code>super</code> — compiled down to prototypes.</p>
+                </div>
+                <div class="feature-card card-purple">
+                    <h4>When to use it</h4>
+                    <p>Entities with identity (User, Cart, Socket). Prefer functions + modules for stateless utilities.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="pillars">
+            <h2>The Four Pillars</h2>
+            <p>The pillars are language-agnostic. JavaScript’s tools for them are different from Python’s: <code>#fields</code> instead of name mangling, prototypes instead of C3 MRO, duck typing plus JSDoc/TypeScript instead of ABCs.</p>
+
+            <div class="illustration">
+                <img src="/images/oop/oop-four-pillars.jpg" alt="Four pillars of OOP: encapsulation, inheritance, polymorphism, and abstraction" loading="lazy">
+                <div class="illustration-caption"><strong>Four jobs.</strong> Hide state, reuse an is-a tree, call one method on many types, and show only the interface. JS can do all four — with prototypes under the floorboards.</div>
+            </div>
+
+            <table>
+                <tr><th>Pillar</th><th>Question</th><th>JavaScript tools</th></tr>
+                <tr><td><strong>Encapsulation</strong></td><td>What is public?</td><td><code>#field</code>, closures, <code>_name</code> convention</td></tr>
+                <tr><td><strong>Inheritance</strong></td><td>Is this a kind of that?</td><td><code>extends</code>, <code>super</code>, <code>Object.create</code></td></tr>
+                <tr><td><strong>Polymorphism</strong></td><td>Same call, many types?</td><td>Method override, duck typing</td></tr>
+                <tr><td><strong>Abstraction</strong></td><td>What must the caller know?</td><td>Interfaces (TS), abstract-style base classes</td></tr>
+            </table>
+        </section>
+
+        <section id="classes-objects">
+            <h2>Classes &amp; Objects</h2>
+            <p>An object is named data plus functions that close over <code>this</code>. You can start with a literal. When you need many of the same shape, you introduce a class (or a constructor).</p>
+
+            <div class="code-block">const user = {
+    name: "Ada",
+    email: "ada@mail.com",
+    greet() {
+        return `Hello, I'm ${this.name}`;
+    }
+};
+
+console.log(user.greet()); // Hello, I'm Ada</div>
+
+            <p>The class form scales that to many instances. Methods on the class body are stored on <code>User.prototype</code>, not copied onto each object.</p>
+
+            <div class="code-block">class User {
+    static species = "Homo sapiens";
+
+    constructor(name, email) {
+        this.name = name;
+        this.email = email;
+    }
+
+    greet() {
+        return `Hello, I'm ${this.name}`;
+    }
+}
+
+const alice = new User("Alice", "alice@example.com");
+const bob = new User("Bob", "bob@example.com");
+
+console.log(alice.greet());
+console.log(alice.species);          // undefined — static is on the class
+console.log(User.species);           // Homo sapiens
+console.log(alice instanceof User);  // true
+console.log(typeof User);            // "function"</div>
+
+            <div class="warning-box">
+                <strong>Must use <code>new</code>.</strong> Calling <code>User("Ada")</code> as a plain function throws <code>TypeError</code>. Class bodies are always strict. Class declarations are not hoisted like <code>function</code> — they sit in the Temporal Dead Zone.
+            </div>
+        </section>
+
+        <section id="constructors">
+            <h2>Constructor Functions (the old path)</h2>
+            <p>Before ES6, a constructor was a function whose name you capitalized, plus methods on <code>Fn.prototype</code>. <code>new</code> creates an object, sets its <code>[[Prototype]]</code>, binds <code>this</code>, and returns the object (unless you return another object).</p>
+
+            <div class="code-block">function User(name, email) {
+    this.name = name;
+    this.email = email;
+}
+
+User.prototype.greet = function () {
+    return `Hello, I'm ${this.name}`;
+};
+
+const ada = new User("Ada", "ada@mail.com");
+console.log(ada.greet());
+console.log(Object.getPrototypeOf(ada) === User.prototype); // true</div>
+
+            <div class="tip-box">
+                <strong>Read old code this way:</strong> <code>function Foo</code> + <code>Foo.prototype.method</code> is the same machine as <code>class Foo { method() {} }</code>. Prefer <code>class</code> in new code.
+            </div>
+        </section>
+
+        <section id="prototypes">
+            <h2>The Prototype Chain</h2>
+            <p>Every object has an internal slot <code>[[Prototype]]</code> (exposed as <code>Object.getPrototypeOf(obj)</code>, historically <code>__proto__</code>). Property lookup walks that chain until it finds the key or hits <code>null</code>.</p>
+
+            <div class="illustration">
+                <img src="/images/javascript/js-prototype-chain.jpg" alt="Instance dog linked to Dog.prototype then Object.prototype then null, showing bark found on the prototype" loading="lazy">
+                <div class="illustration-caption"><strong>Own properties first, then walk up.</strong> <code>dog.name</code> is on the instance. <code>dog.bark()</code> is on <code>Dog.prototype</code>. <code>dog.toString()</code> is on <code>Object.prototype</code>. The chain ends at <code>null</code>.</div>
+            </div>
+
+            <div class="code-block">class Dog {
+    constructor(name) {
+        this.name = name; // own property
+    }
+    bark() {
+        return `${this.name} says Woof!`;
+    }
+}
+
+const rex = new Dog("Rex");
+
+console.log(rex.hasOwnProperty("name")); // true
+console.log(rex.hasOwnProperty("bark")); // false
+console.log(Object.getPrototypeOf(rex) === Dog.prototype); // true
+console.log(rex.bark()); // found on the prototype
+
+// Walk the chain
+let node = rex;
+while (node) {
+    console.log(node.constructor?.name ?? node);
+    node = Object.getPrototypeOf(node);
+}
+// Dog → Object → null</div>
+
+            <div class="info-box premium">
+                <h4><code>prototype</code> vs <code>[[Prototype]]</code></h4>
+                <ul>
+                    <li><strong><code>Function.prototype</code></strong> — a property on the constructor. <code>new Dog</code> sets the instance’s <code>[[Prototype]]</code> to <code>Dog.prototype</code>.</li>
+                    <li><strong><code>[[Prototype]]</code> / <code>__proto__</code></strong> — the instance’s link. Prefer <code>Object.getPrototypeOf</code>.</li>
+                    <li>Methods belong on the prototype so one function object serves every instance.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="class-sugar">
+            <h2>class vs Constructor + Prototype</h2>
+            <p>These two snippets build the same runtime shape. <code>class</code> is not a new object model — it is syntax, plus extras (<code>#private</code>, <code>super</code>, mandatory <code>new</code>).</p>
+
+            <div class="illustration">
+                <img src="/images/javascript/js-class-vs-prototype.jpg" alt="ES6 class User next to function User plus User.prototype.greet showing they are the same machine" loading="lazy">
+                <div class="illustration-caption"><strong>Equal under the hood.</strong> Left is what you write today. Right is what the engine still does: a constructor function and methods on <code>.prototype</code>.</div>
+            </div>
+
+            <div class="grid-2">
+                <div class="feature-card card-teal">
+                    <h4>Write this</h4>
+                    <p><code>class User { constructor() {} greet() {} }</code></p>
+                </div>
+                <div class="feature-card card-orange">
+                    <h4>Engine sees this</h4>
+                    <p><code>function User() {}</code> plus <code>User.prototype.greet = function () {}</code></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="es6-classes">
+            <h2>ES6 Class Features</h2>
+            <p>Public fields, constructors, method shorthand, getters/setters, and static members cover most types you will ship.</p>
+
+            <div class="code-block">class House {
+    owner = "unknown"; // public field — per instance
+
+    constructor(name, email) {
+        this.name = name;
+        this.email = email;
+    }
+
+    get fullName() {
+        return `${this.name} &lt;${this.email}&gt;`;
+    }
+
+    describe() {
+        return `${this.fullName} (owner: ${this.owner})`;
+    }
+}
+
+const home = new House("Ada", "ada@mail.com");
+console.log(home.describe());</div>
+        </section>
+
+        <section id="encapsulation">
+            <h2>Encapsulation</h2>
+            <p>Keep invalid state out. Callers should use <code>deposit</code> / <code>withdraw</code>, not poke <code>balance</code>. JavaScript gives you three strengths of privacy.</p>
+
+            <div class="illustration">
+                <img src="/images/oop/oop-encapsulation.jpg" alt="BankAccount with public deposit, withdraw, get_balance around a locked private balance" loading="lazy">
+                <div class="illustration-caption"><strong>Public methods are the door.</strong> The outside world deposits and withdraws. Direct writes to the balance are the red path.</div>
+            </div>
+
+            <div class="illustration">
+                <img src="/images/javascript/js-private-fields.jpg" alt="Hard privacy with #balance on a class versus hiding balance in a constructor closure" loading="lazy">
+                <div class="illustration-caption"><strong>Hard vs soft privacy.</strong> <code>#balance</code> is a syntax error from outside. Closures hide data without a class. <code>_balance</code> is only a promise.</div>
+            </div>
+
+            <table>
+                <tr><th>Style</th><th>How</th><th>Real privacy?</th></tr>
+                <tr><td>Convention</td><td><code>this._balance</code></td><td>No — anyone can write it</td></tr>
+                <tr><td>Private fields</td><td><code>#balance</code></td><td>Yes — outside access is a <code>SyntaxError</code></td></tr>
+                <tr><td>Closure</td><td><code>let balance</code> in the constructor</td><td>Yes — methods close over the variable</td></tr>
+            </table>
+
+            <div class="code-block">class BankAccount {
+    #balance;
+
+    constructor(owner, opening = 0) {
+        this.owner = owner;
+        this.#balance = opening;
+    }
+
+    deposit(amount) {
+        if (amount &lt;= 0) throw new Error("amount must be positive");
+        this.#balance += amount;
+    }
+
+    withdraw(amount) {
+        if (amount &gt; this.#balance) throw new Error("insufficient funds");
+        this.#balance -= amount;
+    }
+
+    getBalance() {
+        return this.#balance;
+    }
+}
+
+const acct = new BankAccount("Ada", 100);
+acct.deposit(40);
+console.log(acct.getBalance()); // 140
+// acct.#balance  // SyntaxError</div>
+        </section>
+
+        <section id="inheritance">
+            <h2>Inheritance with extends and super</h2>
+            <p><code>extends</code> wires two prototype chains: instances (<code>Child.prototype → Parent.prototype</code>) and statics (<code>Child → Parent</code>). In a subclass constructor you must call <code>super(...)</code> before using <code>this</code>.</p>
+
+            <div class="illustration">
+                <img src="/images/oop/oop-inheritance.jpg" alt="Animal parent with Dog and Cat children inheriting name and overriding speak" loading="lazy">
+                <div class="illustration-caption"><strong>Is-a.</strong> Dog is an Animal. Shared <code>name</code> flows down. <code>speak()</code> is overridden. Keep trees to one or two levels.</div>
+            </div>
+
+            <div class="code-block">class Animal {
+    constructor(name) {
+        this.name = name;
+    }
+    speak() {
+        return `${this.name} makes a sound`;
+    }
+}
+
+class Dog extends Animal {
+    speak() {
+        return `${this.name} says Woof!`;
+    }
+}
+
+class Teacher extends Animal {
+    constructor(name, email) {
+        super(name); // required before this
+        this.email = email;
+    }
+    speak() {
+        return `${super.speak()} and teaches via ${this.email}`;
+    }
+}
+
+const rex = new Dog("Rex");
+console.log(rex.speak());
+console.log(rex instanceof Dog);    // true
+console.log(rex instanceof Animal); // true</div>
+
+            <div class="warning-box">
+                <strong><code>super()</code> first.</strong> Touching <code>this</code> before <code>super()</code> throws <code>ReferenceError</code>. JavaScript has no multiple inheritance — use mixins or composition instead of Python-style <code>class D(B, C)</code>.
+            </div>
+        </section>
+
+        <section id="polymorphism">
+            <h2>Polymorphism</h2>
+            <p>Call <code>animal.speak()</code> and let the object decide. The loop does not <code>switch</code> on type. If a value has the method, it can join — duck typing.</p>
+
+            <div class="illustration">
+                <img src="/images/oop/oop-polymorphism.jpg" alt="animal_sound calling speak on Dog, Cat, and Duck with Woof, Meow, and Quack" loading="lazy">
+                <div class="illustration-caption"><strong>One interface, many forms.</strong> The caller stays on <code>speak()</code>. Swap Rex, Whiskers, or Donald without editing the loop.</div>
+            </div>
+
+            <div class="code-block">class Cat extends Animal {
+    speak() {
+        return `${this.name} says Meow!`;
+    }
+}
+
+class Duck extends Animal {
+    speak() {
+        return `${this.name} says Quack!`;
+    }
+}
+
+function animalSound(animal) {
+    console.log(animal.speak());
+}
+
+[new Dog("Rex"), new Cat("Whiskers"), new Duck("Donald")]
+    .forEach(animalSound);</div>
+        </section>
+
+        <section id="abstraction">
+            <h2>Abstraction</h2>
+            <p>Show the what, hide the how. JavaScript has no <code>abstract</code> keyword. You simulate a contract with a base class that throws, or (better in apps) a TypeScript <code>interface</code>.</p>
+
+            <div class="illustration">
+                <img src="/images/oop/oop-abstraction.jpg" alt="Simple repository API in front of hidden SQL, Mongo, cache, and retries" loading="lazy">
+                <div class="illustration-caption"><strong>Callers depend on three methods.</strong> Postgres or Mongo can sit behind <code>connect</code>, <code>save</code>, and <code>find</code> without rewriting the service.</div>
+            </div>
+
+            <div class="code-block">class Repository {
+    findById(id) {
+        throw new Error("implement findById");
+    }
+    save(entity) {
+        throw new Error("implement save");
+    }
+}
+
+class UserRepository extends Repository {
+    findById(id) {
+        return db.users.find(id);
+    }
+    save(entity) {
+        return db.users.insert(entity);
+    }
+}
+
+const repo = new UserRepository();
+// new Repository().save()  // throws until a subclass fills it in</div>
+
+            <div class="tip-box">
+                <strong>TypeScript:</strong> <code>interface Repository { findById(id: number): Promise&lt;User&gt;; }</code> is the usual contract. Keep runtime JS classes for behavior, interfaces for shape.
+            </div>
+        </section>
+
+        <section id="composition">
+            <h2>Composition vs Inheritance</h2>
+            <p>A <code>Car</code> <em>is a</em> <code>Vehicle</code> (inheritance). A <code>Car</code> <em>has an</em> <code>Engine</code> (composition). Deep <code>extends</code> trees get brittle. Pass collaborators in and you can swap GPS, loggers, and HTTP clients without a class pyramid.</p>
+
+            <div class="illustration">
+                <img src="/images/oop/oop-composition.jpg" alt="Is-a inheritance of Car from Vehicle versus has-a composition of Car with Engine, Wheels, and GPS" loading="lazy">
+                <div class="illustration-caption"><strong>Assemble parts.</strong> Inheritance for true is-a. Composition when you are plugging in an engine, wheels, or a GPS module you might replace.</div>
+            </div>
+
+            <div class="code-block">const engine = {
+    start() { return "vroom"; }
+};
+
+const gps = {
+    locate() { return [12.97, 77.59]; }
+};
+
+class Car {
+    constructor({ engine, gps }) {
+        this.engine = engine;
+        this.gps = gps;
+    }
+    drive() {
+        return `${this.engine.start()} at ${this.gps.locate()}`;
+    }
+}
+
+console.log(new Car({ engine, gps }).drive());</div>
+        </section>
+
+        <section id="static">
+            <h2>Static Methods and Fields</h2>
+            <p>Static members live on the constructor, not on instances. Factories, parsers, and shared constants belong here.</p>
+
+            <div class="code-block">class User {
+    static species = "Homo sapiens";
+
+    constructor(name) {
+        this.name = name;
+    }
+
+    static fromJson(json) {
+        const data = JSON.parse(json);
+        return new User(data.name);
+    }
+}
+
+const u = User.fromJson('{"name":"Kai"}');
+console.log(User.species);
+// u.fromJson(...)  // TypeError — statics are not on the instance</div>
+        </section>
+
+        <section id="this-keyword">
+            <h2>this in Methods</h2>
+            <p>In a class method, <code>this</code> is the object you called the method on — until you pull the function off the object. That is why React handlers and <code>setTimeout(obj.method)</code> go wrong.</p>
+
+            <div class="illustration">
+                <img src="/images/javascript/js-this-binding.png" alt="Four ways this is bound: default, implicit, explicit, and new" loading="lazy">
+                <div class="illustration-caption"><strong>Four rules.</strong> Default (undefined in strict), implicit (<code>obj.method()</code>), explicit (<code>call</code>/<code>apply</code>/<code>bind</code>), and <code>new</code>. Arrow functions do not bind their own <code>this</code>.</div>
+            </div>
+
+            <div class="code-block">class Counter {
+    n = 0;
+    inc() { this.n += 1; }
+    incArrow = () => { this.n += 1; };
+}
+
+const c = new Counter();
+c.inc();                 // this === c
+const detached = c.inc;
+// detached();           // TypeError — this is undefined in strict
+c.incArrow();            // still this === c (arrow captured it)
+
+const bound = c.inc.bind(c);
+bound();                 // this === c</div>
+
+            <div class="tip-box">
+                <strong>Class fields as arrows</strong> (<code>incArrow = () =&gt; {}</code>) create a per-instance function. Cheap for event handlers; wasteful if every instance needs a unique copy of a hot method. Prefer prototype methods + <code>bind</code> when you have thousands of objects.
+            </div>
+        </section>
+
+        <section id="cheatsheet">
+            <h2>Cheat Sheet</h2>
+            <table>
+                <tr><th>Want</th><th>Use</th></tr>
+                <tr><td>Many objects of one shape</td><td><code>class</code> + <code>constructor</code> + <code>new</code></td></tr>
+                <tr><td>Shared methods</td><td>Prototype (automatic with <code>class</code> methods)</td></tr>
+                <tr><td>True privacy</td><td><code>#field</code> or a closure</td></tr>
+                <tr><td>Is-a reuse</td><td><code>extends</code> + <code>super()</code></td></tr>
+                <tr><td>Has-a reuse</td><td>Pass collaborators into the constructor</td></tr>
+                <tr><td>Same call, many types</td><td>Override the method; do not switch on type</td></tr>
+                <tr><td>Factory</td><td><code>static fromJson()</code></td></tr>
+                <tr><td>Stable <code>this</code></td><td>Arrow field, or <code>.bind(this)</code></td></tr>
+            </table>
+
+            <div class="info-box">
+                <h4>Next</h4>
+                <ul>
+                    <li>Object APIs, cloning, Map, Proxy: <a href="/learn/javascript-objects">JavaScript Objects</a></li>
+                    <li>The same pillars in Python: <a href="/learn/python-oop">Python OOP</a></li>
+                    <li>Engine, <code>this</code>, and the call stack: <a href="/learn/javascript-how-it-works">How JavaScript Works</a></li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('mobile-open');
+            sidebar.classList.toggle('active');
+        }
+        document.querySelectorAll('.sidebar a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 1024) {
+                    const sidebar = document.getElementById('sidebar');
+                    sidebar.classList.remove('mobile-open');
+                    sidebar.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

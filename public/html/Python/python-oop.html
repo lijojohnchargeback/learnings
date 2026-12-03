@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Python OOP in detail: classes, objects, encapsulation, inheritance, polymorphism, abstraction, MRO, dataclasses, and magic methods — with illustrations.">
     <title>Python OOP - Complete Guide</title>
     <link rel="stylesheet" href="/css/docs.css">
 </head>
@@ -14,33 +15,38 @@
             <div class="sidebar-title">🏗️ Python OOP</div>
         </div>
         <div class="sidebar-section">
-            <div class="sidebar-section-title">📖 Basics</div>
+            <div class="sidebar-section-title">Start</div>
             <div class="sidebar-links">
-                <a href="#classes" class="sidebar-link">Classes & Objects</a>
-                <a href="#init" class="sidebar-link">__init__ & Attributes</a>
-                <a href="#methods" class="sidebar-link">Methods</a>
+                <a href="#what" class="sidebar-link">What is OOP?</a>
+                <a href="#pillars" class="sidebar-link">Four Pillars</a>
+                <a href="#classes" class="sidebar-link">Classes &amp; Objects</a>
             </div>
         </div>
         <div class="sidebar-section">
-            <div class="sidebar-section-title">🔐 Encapsulation</div>
+            <div class="sidebar-section-title">Building Blocks</div>
             <div class="sidebar-links">
-                <a href="#encapsulation" class="sidebar-link">Access Control</a>
+                <a href="#anatomy" class="sidebar-link">Class Anatomy</a>
+                <a href="#methods" class="sidebar-link">Methods</a>
+                <a href="#encapsulation" class="sidebar-link">Encapsulation</a>
                 <a href="#properties" class="sidebar-link">Properties</a>
             </div>
         </div>
         <div class="sidebar-section">
-            <div class="sidebar-section-title">🧬 Inheritance</div>
+            <div class="sidebar-section-title">Relationships</div>
             <div class="sidebar-links">
                 <a href="#inheritance" class="sidebar-link">Inheritance</a>
+                <a href="#mro" class="sidebar-link">MRO &amp; super()</a>
                 <a href="#polymorphism" class="sidebar-link">Polymorphism</a>
-                <a href="#abc" class="sidebar-link">Abstract Classes</a>
+                <a href="#abstraction" class="sidebar-link">Abstraction</a>
+                <a href="#composition" class="sidebar-link">Composition</a>
             </div>
         </div>
         <div class="sidebar-section">
-            <div class="sidebar-section-title">✨ Modern Python</div>
+            <div class="sidebar-section-title">Modern Python</div>
             <div class="sidebar-links">
                 <a href="#dataclasses" class="sidebar-link">Dataclasses</a>
                 <a href="#magic" class="sidebar-link">Magic Methods</a>
+                <a href="#cheatsheet" class="sidebar-link">Cheat Sheet</a>
             </div>
         </div>
     </aside>
@@ -48,60 +54,141 @@
     <div class="container">
         <header>
             <h1>🏗️ Python Object-Oriented Programming</h1>
-            <p>Classes, inheritance, encapsulation, and modern Python patterns</p>
+            <p>Classes, objects, the four pillars, MRO, dataclasses, and magic methods — with illustrations you can actually use.</p>
         </header>
 
+        <section id="what">
+            <h2>What is OOP?</h2>
+            <p><span class="highlight">Object-Oriented Programming (OOP)</span> models a program as <strong>objects</strong> — bundles of data (attributes) and behavior (methods). A <strong>class</strong> is the blueprint. An <strong>object</strong> (instance) is a live copy of that blueprint with its own values.</p>
+            <p>Python is object-oriented at the core: integers, strings, functions, and even classes themselves are objects. You do not have to write classes for every script, but you will meet them in every backend framework (Django models, FastAPI schemas, SQLAlchemy, Pydantic).</p>
+
+            <div class="illustration">
+                <img src="/images/oop/oop-class-vs-object.jpg" alt="Class as a User blueprint next to three User instances Alice, Bob, and Cara created from that class" loading="lazy">
+                <div class="illustration-caption"><strong>Left = recipe. Right = servings.</strong> One <code>User</code> class, many objects. Each instance keeps its own <code>name</code> and <code>email</code>. Shared behavior like <code>greet()</code> lives on the class.</div>
+            </div>
+
+            <div class="grid-3">
+                <div class="feature-card card-teal">
+                    <h4>Class</h4>
+                    <p>The type. Defines fields and methods. Created with the <code>class</code> keyword.</p>
+                </div>
+                <div class="feature-card card-blue">
+                    <h4>Object</h4>
+                    <p>One instance in memory. Created by calling the class: <code>User("Ada")</code>.</p>
+                </div>
+                <div class="feature-card card-purple">
+                    <h4>Why bother?</h4>
+                    <p>Group related state, reuse behavior, hide internals, and swap implementations behind one interface.</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>Procedural vs OOP (same job)</h3>
+                <p>Procedural code uses loose functions and data. OOP keeps the data next to the operations that are allowed to change it. Use functions for pipelines and scripts. Use classes when an entity has identity, invariants, and a lifetime (a user session, a DB connection, an order).</p>
+            </div>
+        </section>
+
+        <section id="pillars">
+            <h2>The Four Pillars</h2>
+            <p>Every OOP conversation comes back to four ideas. Python implements them with conventions and the type system — not with a compiler lock like Java.</p>
+
+            <div class="illustration">
+                <img src="/images/oop/oop-four-pillars.jpg" alt="Four pillars of OOP: encapsulation, inheritance, polymorphism, and abstraction" loading="lazy">
+                <div class="illustration-caption"><strong>Four jobs, one style.</strong> Encapsulation hides state. Inheritance reuses an is-a tree. Polymorphism lets one call take many forms. Abstraction shows the what and hides the how.</div>
+            </div>
+
+            <table>
+                <tr><th>Pillar</th><th>Question it answers</th><th>Python tools</th></tr>
+                <tr><td><strong>Encapsulation</strong></td><td>What is public vs internal?</td><td><code>_name</code>, <code>__name</code>, <code>@property</code></td></tr>
+                <tr><td><strong>Inheritance</strong></td><td>Is this a kind of that?</td><td><code>class Dog(Animal)</code>, <code>super()</code>, MRO</td></tr>
+                <tr><td><strong>Polymorphism</strong></td><td>Can I call the same method on different types?</td><td>Duck typing, ABCs, method overrides</td></tr>
+                <tr><td><strong>Abstraction</strong></td><td>What must a caller know?</td><td><code>abc.ABC</code>, protocols, interfaces</td></tr>
+            </table>
+        </section>
+
         <section id="classes">
-            <h2>📖 Classes & Objects</h2>
+            <h2>Classes &amp; Objects</h2>
+            <p>A class body runs once when Python defines the class. Methods are functions stored on the class. Instance attributes are usually created in <code>__init__</code> and stored on <code>self</code>.</p>
+
             <div class="code-block">class User:
-    species = "Homo sapiens"  # Class attribute (shared)
+    species = "Homo sapiens"  # class attribute — shared
 
     def __init__(self, name, email):
-        self.name = name        # Instance attribute
+        self.name = name      # instance attribute
         self.email = email
 
     def greet(self):
         return f"Hello, I'm {self.name}"
 
-# Creating objects
-user = User("Alice", "alice@example.com")
-print(user.greet())  # "Hello, I'm Alice"
-print(User.species)  # "Homo sapiens"</div>
+
+alice = User("Alice", "alice@example.com")
+bob = User("Bob", "bob@example.com")
+
+print(alice.greet())     # Hello, I'm Alice
+print(bob.email)         # bob@example.com
+print(alice.species)     # Homo sapiens  (looked up on the class)
+print(alice is bob)      # False — two objects
+print(type(alice))       # &lt;class '__main__.User'&gt;
+print(isinstance(alice, User))  # True</div>
+
+            <div class="tip-box">
+                <strong>Lookup order:</strong> Python finds <code>alice.greet</code> on the class (then parents). It finds <code>alice.name</code> on the instance. If you assign <code>alice.species = "other"</code> you create an instance attribute that shadows the class one — you do not change <code>User.species</code> for everyone.
+            </div>
         </section>
 
-        <section id="init">
-            <h2>🔧 __init__ & Attributes</h2>
+        <section id="anatomy">
+            <h2>Class Anatomy: self, __init__, attributes</h2>
+            <p><code>self</code> is the instance the method was called on. It is not a keyword — just the required first parameter of an instance method. <code>__init__</code> is the initializer: Python already created the object with <code>__new__</code>; <code>__init__</code> fills it in.</p>
+
+            <div class="illustration">
+                <img src="/images/python/python-class-anatomy.jpg" alt="Python class User showing class attributes, __init__, instance methods, class methods, and static methods next to two instances" loading="lazy">
+                <div class="illustration-caption"><strong>Three kinds of methods, two kinds of data.</strong> Instance data lives on <code>self</code>. Class data is shared. <code>@classmethod</code> receives <code>cls</code>. <code>@staticmethod</code> receives neither — it is a namespaced function.</div>
+            </div>
+
             <div class="code-block">class Product:
+    tax_rate = 0.18  # shared default
+
     def __init__(self, name: str, price: float, stock: int = 0):
         self.name = name
         self.price = price
-        self._stock = stock      # Protected (convention)
-        self.__sku = "AUTO-001"  # Name-mangled (private)
+        self._stock = stock          # "protected" by convention
+        self.__sku = "AUTO-001"      # name-mangled
 
     def __repr__(self):
         return f"Product(name={self.name!r}, price={self.price})"
 
     def __str__(self):
-        return f"{self.name} - ${self.price:.2f}"
+        return f"{self.name} — ${self.price:.2f}"
 
-product = Product("Laptop", 999.99, stock=10)
-print(repr(product))  # Product(name='Laptop', price=999.99)
-print(str(product))   # Laptop - $999.99</div>
+
+laptop = Product("Laptop", 999.99, stock=10)
+print(repr(laptop))  # Product(name='Laptop', price=999.99)
+print(str(laptop))   # Laptop — $999.99
+print(laptop._Product__sku)  # AUTO-001  (mangled name)</div>
+
+            <table>
+                <tr><th>Piece</th><th>Lives on</th><th>Typical use</th></tr>
+                <tr><td>Class attribute</td><td>The class</td><td>Defaults, counters, constants</td></tr>
+                <tr><td>Instance attribute</td><td><code>self</code></td><td>Per-object state</td></tr>
+                <tr><td><code>__init__</code></td><td>Class</td><td>Required setup after <code>Class(...)</code></td></tr>
+                <tr><td><code>__repr__</code></td><td>Class</td><td>Unambiguous debug string</td></tr>
+                <tr><td><code>__str__</code></td><td>Class</td><td>Human-readable printout</td></tr>
+            </table>
         </section>
 
         <section id="methods">
-            <h2>⚙️ Instance, Class & Static Methods</h2>
+            <h2>Instance, Class &amp; Static Methods</h2>
+            <p>Pick the method type by what it needs to see. If it needs instance state, it is an instance method. If it needs the class (factories, alternate constructors), it is a class method. If it is a helper that happens to live on the class, it is static.</p>
+
             <div class="code-block">class DatabaseConnection:
     _pool_size = 5
 
     def __init__(self, url):
         self.url = url
 
-    # Instance method — operates on self
     def connect(self):
         return f"Connected to {self.url}"
 
-    # Class method — operates on class, receives cls
     @classmethod
     def from_env(cls):
         import os
@@ -111,33 +198,87 @@ print(str(product))   # Laptop - $999.99</div>
     def set_pool_size(cls, size):
         cls._pool_size = size
 
-    # Static method — no access to self or cls
     @staticmethod
     def validate_url(url):
         return url.startswith(("postgres://", "mysql://"))
 
-db = DatabaseConnection.from_env()</div>
+
+print(DatabaseConnection.validate_url("postgres://localhost"))
+# db = DatabaseConnection.from_env()  # uses DATABASE_URL</div>
+
+            <div class="grid-3">
+                <div class="feature-card card-blue">
+                    <h4>Instance</h4>
+                    <p><code>def connect(self)</code> — first arg is the object. Call as <code>db.connect()</code>.</p>
+                </div>
+                <div class="feature-card card-purple">
+                    <h4>Class</h4>
+                    <p><code>@classmethod</code> + <code>cls</code>. Factories like <code>from_env()</code> that return <code>cls(...)</code>.</p>
+                </div>
+                <div class="feature-card card-orange">
+                    <h4>Static</h4>
+                    <p><code>@staticmethod</code> — no <code>self</code>, no <code>cls</code>. A function that belongs conceptually to the type.</p>
+                </div>
+            </div>
         </section>
 
         <section id="encapsulation">
-            <h2>🔐 Encapsulation</h2>
+            <h2>Encapsulation</h2>
+            <p>Encapsulation means <strong>the object is in charge of its own data</strong>. Callers use a small public API. Internals stay behind a door. Python does not enforce private the way Java does — it uses naming conventions, plus name mangling for double underscores.</p>
+
+            <div class="illustration">
+                <img src="/images/oop/oop-encapsulation.jpg" alt="BankAccount class with public deposit, withdraw, and get_balance methods around a locked private balance" loading="lazy">
+                <div class="illustration-caption"><strong>Public API in, private state out of reach.</strong> ATM, app, and web can deposit and withdraw. A direct <code>_balance = 1_000_000</code> is the path you refuse.</div>
+            </div>
+
+            <div class="illustration">
+                <img src="/images/python/python-access-levels.jpg" alt="Python public, protected, and private access levels with name, _name, and __name" loading="lazy">
+                <div class="illustration-caption"><strong>Three levels, one language.</strong> <code>name</code> is public. <code>_name</code> means “do not touch.” <code>__name</code> is rewritten to <code>_Class__name</code> so subclasses do not accidentally clash.</div>
+            </div>
+
             <table>
-                <tr><th>Convention</th><th>Meaning</th><th>Example</th></tr>
-                <tr><td><code>name</code></td><td>Public</td><td><code>self.name</code></td></tr>
-                <tr><td><code>_name</code></td><td>Protected (convention)</td><td><code>self._password</code></td></tr>
-                <tr><td><code>__name</code></td><td>Name-mangled (private)</td><td><code>self.__secret</code></td></tr>
+                <tr><th>Convention</th><th>Meaning</th><th>Enforced?</th></tr>
+                <tr><td><code>name</code></td><td>Public API</td><td>No — anyone may read/write</td></tr>
+                <tr><td><code>_name</code></td><td>Internal / protected</td><td>Convention only</td></tr>
+                <tr><td><code>__name</code></td><td>Name-mangled</td><td>Rewritten to <code>_Class__name</code></td></tr>
             </table>
 
+            <div class="code-block">class BankAccount:
+    def __init__(self, owner, opening=0):
+        self.owner = owner
+        self._balance = opening
+
+    def deposit(self, amount):
+        if amount &lt;= 0:
+            raise ValueError("amount must be positive")
+        self._balance += amount
+
+    def withdraw(self, amount):
+        if amount &gt; self._balance:
+            raise ValueError("insufficient funds")
+        self._balance -= amount
+
+    def get_balance(self):
+        return self._balance
+
+
+acct = BankAccount("Ada", 100)
+acct.deposit(40)
+print(acct.get_balance())  # 140
+# acct._balance = 1_000_000  # possible, but you promised not to</div>
+
             <div class="info-box">
-                <strong>💡 Python philosophy:</strong> "We're all consenting adults." Access control is by convention, not enforcement.
+                <strong>Python philosophy:</strong> “We're all consenting adults.” Access control is a contract. Use <code>_</code> for internals. Use <code>@property</code> when a field needs validation or a computed view. Reach for <code>__</code> only to avoid subclass name clashes — not as a security feature.
             </div>
         </section>
 
         <section id="properties">
-            <h2>🏷️ Properties</h2>
+            <h2>Properties</h2>
+            <p>A property looks like an attribute (<code>temp.celsius</code>) but runs a method. Use it to validate writes, compute derived values, or migrate a field without breaking callers.</p>
+
             <div class="code-block">class Temperature:
     def __init__(self, celsius):
-        self._celsius = celsius
+        self.celsius = celsius  # goes through the setter
 
     @property
     def celsius(self):
@@ -145,21 +286,34 @@ db = DatabaseConnection.from_env()</div>
 
     @celsius.setter
     def celsius(self, value):
-        if value < -273.15:
-            raise ValueError("Below absolute zero")
+        if value &lt; -273.15:
+            raise ValueError("below absolute zero")
         self._celsius = value
 
     @property
     def fahrenheit(self):
-        return self._celsius * 9/5 + 32
+        return self._celsius * 9 / 5 + 32
+
 
 temp = Temperature(25)
 print(temp.fahrenheit)  # 77.0
-temp.celsius = 30     # Uses setter</div>
+temp.celsius = 30       # setter
+# temp.celsius = -300   # ValueError</div>
+
+            <div class="tip-box">
+                <strong>Start with a public attribute.</strong> Promote it to a property later if you need a setter. Callers keep writing <code>obj.field</code> — that is the point of the syntax.
+            </div>
         </section>
 
         <section id="inheritance">
-            <h2>🧬 Inheritance</h2>
+            <h2>Inheritance</h2>
+            <p>Inheritance models an <strong>is-a</strong> relationship. <code>class Dog(Animal)</code> means a dog is an animal: it gets the parent's attributes and methods, and may override them. Call the parent with <code>super()</code>.</p>
+
+            <div class="illustration">
+                <img src="/images/oop/oop-inheritance.jpg" alt="Animal parent class with Dog and Cat children inheriting name and overriding speak" loading="lazy">
+                <div class="illustration-caption"><strong>Child is a kind of parent.</strong> Shared fields and methods flow down. Overrides specialize <code>speak()</code>. Keep the tree shallow — past two levels, composition is usually clearer.</div>
+            </div>
+
             <div class="code-block">class Animal:
     def __init__(self, name):
         self.name = name
@@ -167,31 +321,87 @@ temp.celsius = 30     # Uses setter</div>
     def speak(self):
         raise NotImplementedError
 
+
 class Dog(Animal):
     def speak(self):
         return f"{self.name} says Woof!"
+
 
 class Cat(Animal):
     def speak(self):
         return f"{self.name} says Meow!"
 
-# Multiple inheritance
+
 class FlyingMixin:
     def fly(self):
         return "Flying high!"
+
 
 class Duck(Animal, FlyingMixin):
     def speak(self):
         return f"{self.name} says Quack!"
 
-# Method Resolution Order (MRO)
-print(Duck.__mro__)</div>
+
+print(Dog("Rex").speak())
+print(Duck("Donald").fly())
+print(isinstance(Dog("Rex"), Animal))  # True</div>
+
+            <div class="warning-box">
+                <strong>Multiple inheritance is real in Python.</strong> Mixins (small classes that only add methods, no <code>__init__</code> state) work well. Diamond hierarchies need MRO literacy — next section.
+            </div>
+        </section>
+
+        <section id="mro">
+            <h2>Method Resolution Order &amp; super()</h2>
+            <p>When two parents define the same method, Python does not guess. It linearizes the class tree with the <strong>C3</strong> algorithm and stores the result on <code>Class.__mro__</code>. Attribute lookup and <code>super()</code> both walk that list left to right.</p>
+
+            <div class="illustration">
+                <img src="/images/python/python-mro.jpg" alt="Diamond inheritance D from B and C from A, linearized as D then B then C then A then object" loading="lazy">
+                <div class="illustration-caption"><strong>Diamond → a single line.</strong> Lookup is <code>D → B → C → A → object</code>. <code>super()</code> means “the next class in this list,” not “my literal parent.”</div>
+            </div>
+
+            <div class="code-block">class A:
+    def ping(self):
+        return "A"
+
+
+class B(A):
+    def ping(self):
+        return "B-" + super().ping()
+
+
+class C(A):
+    def ping(self):
+        return "C-" + super().ping()
+
+
+class D(B, C):
+    def ping(self):
+        return "D-" + super().ping()
+
+
+print(D.__mro__)
+# (&lt;class D&gt;, &lt;class B&gt;, &lt;class C&gt;, &lt;class A&gt;, &lt;class object&gt;)
+print(D().ping())  # D-B-C-A</div>
+
+            <div class="info-box premium">
+                <h4>Why D-B-C-A?</h4>
+                <p><code>D(B, C)</code> lists <code>B</code> first, so <code>B</code> wins over <code>C</code>. Both still call <code>super()</code>, so the chain continues through <code>C</code> into <code>A</code>. Cooperative <code>super()</code> is how mixins compose. If a parent calls the grandparent by name (<code>A.ping(self)</code>) you skip siblings and break the chain.</p>
+            </div>
         </section>
 
         <section id="polymorphism">
-            <h2>🔄 Polymorphism</h2>
-            <div class="code-block">def animal_sound(animal: Animal):
+            <h2>Polymorphism</h2>
+            <p>Polymorphism means <strong>the same message, different objects, different behavior</strong>. The caller writes <code>animal.speak()</code> and does not branch on type. Python is duck-typed: if it has <code>speak()</code>, it can join the loop.</p>
+
+            <div class="illustration">
+                <img src="/images/oop/oop-polymorphism.jpg" alt="One animal_sound function calling speak on Dog, Cat, and Duck with different results" loading="lazy">
+                <div class="illustration-caption"><strong>Same call, three answers.</strong> Write to the interface (<code>speak</code>). Swap Rex, Whiskers, or Donald without changing <code>animal_sound</code>.</div>
+            </div>
+
+            <div class="code-block">def animal_sound(animal):
     print(animal.speak())
+
 
 animals = [Dog("Rex"), Cat("Whiskers"), Duck("Donald")]
 for animal in animals:
@@ -199,20 +409,40 @@ for animal in animals:
 # Rex says Woof!
 # Whiskers says Meow!
 # Donald says Quack!</div>
+
+            <div class="grid-2">
+                <div class="feature-card card-teal">
+                    <h4>Duck typing</h4>
+                    <p>If it quacks, it is a duck. No shared base class required — only the method name.</p>
+                </div>
+                <div class="feature-card card-purple">
+                    <h4>Subtype polymorphism</h4>
+                    <p>A <code>Dog</code> is an <code>Animal</code>. Use this when you want a real type hierarchy and <code>isinstance</code> checks.</p>
+                </div>
+            </div>
         </section>
 
-        <section id="abc">
-            <h2>📐 Abstract Base Classes</h2>
+        <section id="abstraction">
+            <h2>Abstraction &amp; Abstract Base Classes</h2>
+            <p>Abstraction hides the how. Callers depend on a small contract: <code>save</code>, <code>find_by_id</code>. The SQL, the Mongo driver, the cache — stay behind the curtain. <code>abc.ABC</code> makes that contract explicit and refuses to instantiate incomplete subclasses.</p>
+
+            <div class="illustration">
+                <img src="/images/oop/oop-abstraction.jpg" alt="Simple repository interface in front of hidden SQL, Mongo, cache, and retry internals" loading="lazy">
+                <div class="illustration-caption"><strong>Show the what, hide the how.</strong> The service calls <code>save(user)</code>. Postgres or Mongo can sit behind the same three methods.</div>
+            </div>
+
             <div class="code-block">from abc import ABC, abstractmethod
+
 
 class Repository(ABC):
     @abstractmethod
     def find_by_id(self, id: int):
-        pass
+        ...
 
     @abstractmethod
     def save(self, entity):
-        pass
+        ...
+
 
 class UserRepository(Repository):
     def find_by_id(self, id: int):
@@ -222,14 +452,57 @@ class UserRepository(Repository):
         db.session.add(entity)
         db.session.commit()
 
-# Cannot instantiate Repository directly
-# repo = Repository()  # TypeError!</div>
+
+# Repository()  # TypeError — abstract methods remain
+repo = UserRepository()</div>
+
+            <div class="tip-box">
+                <strong>Protocols (typing.Protocol)</strong> are a lighter alternative: structural typing without inheriting from ABC. Use ABC when you want a runtime <code>isinstance</code> check. Use Protocol when you only care at type-check time.
+            </div>
+        </section>
+
+        <section id="composition">
+            <h2>Composition vs Inheritance</h2>
+            <p><strong>Inheritance = is-a. Composition = has-a.</strong> A <code>Car</code> is a <code>Vehicle</code> (inheritance). A <code>Car</code> has an <code>Engine</code> (composition). Prefer composition when you are assembling parts you might swap. Use inheritance only when the subclass truly is a kind of the parent.</p>
+
+            <div class="illustration">
+                <img src="/images/oop/oop-composition.jpg" alt="Inheritance is-a Car extends Vehicle versus composition has-a Car contains Engine, Wheels, and GPS" loading="lazy">
+                <div class="illustration-caption"><strong>Assemble parts, do not grow a pyramid.</strong> Swap the engine without touching a Vehicle hierarchy. Deep <code>extends</code> trees get brittle; has-a stays flexible.</div>
+            </div>
+
+            <div class="code-block">class Engine:
+    def start(self):
+        return "vroom"
+
+
+class GPS:
+    def locate(self):
+        return (12.97, 77.59)
+
+
+class Car:
+    def __init__(self, engine=None, gps=None):
+        self.engine = engine or Engine()
+        self.gps = gps or GPS()
+
+    def drive(self):
+        return f"{self.engine.start()} at {self.gps.locate()}"
+
+
+print(Car().drive())</div>
+
+            <div class="warning-box">
+                <strong>Smell:</strong> <code>class AdminManagerUserBase(Employee, Logger, Emailer, Auditable)</code>. That is a mixin pile, not a domain model. Extract collaborators and pass them in.
+            </div>
         </section>
 
         <section id="dataclasses">
-            <h2>✨ Dataclasses (Python 3.7+)</h2>
+            <h2>Dataclasses</h2>
+            <p>Most classes are bags of fields plus <code>__init__</code>, <code>__repr__</code>, and <code>__eq__</code>. <code>@dataclass</code> writes those for you. Use them for DTOs, config, and value objects. Reach for a full class when you have rich behavior or invariants that need methods.</p>
+
             <div class="code-block">from dataclasses import dataclass, field
 from typing import List
+
 
 @dataclass
 class UserDTO:
@@ -239,41 +512,100 @@ class UserDTO:
     roles: List[str] = field(default_factory=list)
     is_active: bool = True
 
+
 user = UserDTO(1, "Alice", "alice@example.com")
 user.roles.append("admin")
+print(user)  # UserDTO(id=1, name='Alice', ...)</div>
 
-# Frozen (immutable)
-@dataclass(frozen=True)
+            <div class="code-block">@dataclass(frozen=True)
 class Config:
     host: str
-    port: int = 8000</div>
+    port: int = 8000
+
+
+cfg = Config("localhost")
+# cfg.port = 9000  # FrozenInstanceError</div>
 
             <div class="info-box">
-                <strong>💡 Backend tip:</strong> Use dataclasses or Pydantic models for request/response DTOs in APIs.
+                <strong>Backend tip:</strong> dataclasses (or Pydantic models) for request/response bodies. Regular classes for services that talk to the database, cache, and other collaborators.
             </div>
         </section>
 
         <section id="magic">
-            <h2>🪄 Magic Methods (Dunder Methods)</h2>
+            <h2>Magic Methods (Dunder Methods)</h2>
+            <p>Double-underscore methods hook your type into Python syntax. You rarely call them directly — <code>len(obj)</code> calls <code>obj.__len__()</code>, <code>obj[key]</code> calls <code>__getitem__</code>, <code>with obj:</code> calls <code>__enter__</code> / <code>__exit__</code>.</p>
+
             <table>
-                <tr><th>Method</th><th>Purpose</th><th>Triggers</th></tr>
-                <tr><td><code>__init__</code></td><td>Constructor</td><td><code>obj = Class()</code></td></tr>
-                <tr><td><code>__str__</code></td><td>Human-readable string</td><td><code>print(obj)</code></td></tr>
-                <tr><td><code>__repr__</code></td><td>Developer representation</td><td><code>repr(obj)</code></td></tr>
-                <tr><td><code>__len__</code></td><td>Length</td><td><code>len(obj)</code></td></tr>
+                <tr><th>Method</th><th>Purpose</th><th>Triggered by</th></tr>
+                <tr><td><code>__init__</code></td><td>Initialize</td><td><code>Class()</code></td></tr>
+                <tr><td><code>__repr__</code></td><td>Debug string</td><td><code>repr(obj)</code></td></tr>
+                <tr><td><code>__str__</code></td><td>Readable string</td><td><code>print(obj)</code></td></tr>
                 <tr><td><code>__eq__</code></td><td>Equality</td><td><code>obj == other</code></td></tr>
-                <tr><td><code>__lt__</code></td><td>Less than</td><td><code>obj &lt; other</code></td></tr>
-                <tr><td><code>__getitem__</code></td><td>Index access</td><td><code>obj[key]</code></td></tr>
-                <tr><td><code>__enter__/__exit__</code></td><td>Context manager</td><td><code>with obj:</code></td></tr>
+                <tr><td><code>__lt__</code></td><td>Ordering</td><td><code>obj &lt; other</code></td></tr>
+                <tr><td><code>__len__</code></td><td>Length</td><td><code>len(obj)</code></td></tr>
+                <tr><td><code>__getitem__</code></td><td>Index / key</td><td><code>obj[key]</code></td></tr>
+                <tr><td><code>__iter__</code></td><td>Iteration</td><td><code>for x in obj</code></td></tr>
+                <tr><td><code>__enter__</code> / <code>__exit__</code></td><td>Context manager</td><td><code>with obj:</code></td></tr>
                 <tr><td><code>__call__</code></td><td>Callable object</td><td><code>obj()</code></td></tr>
             </table>
+
+            <div class="code-block">class Counter:
+    def __init__(self):
+        self._n = 0
+
+    def __call__(self):
+        self._n += 1
+        return self._n
+
+    def __len__(self):
+        return self._n
+
+
+c = Counter()
+c(); c(); c()
+print(len(c))  # 3</div>
+        </section>
+
+        <section id="cheatsheet">
+            <h2>Cheat Sheet</h2>
+            <table>
+                <tr><th>Want</th><th>Use</th></tr>
+                <tr><td>Blueprint + instances</td><td><code>class</code> + <code>__init__</code> + <code>self</code></td></tr>
+                <tr><td>Hide / validate state</td><td><code>_name</code> + <code>@property</code></td></tr>
+                <tr><td>Is-a reuse</td><td><code>class Child(Parent)</code> + <code>super()</code></td></tr>
+                <tr><td>Has-a reuse</td><td>Pass collaborators into <code>__init__</code></td></tr>
+                <tr><td>Same call, many types</td><td>Shared method name (duck typing) or ABC</td></tr>
+                <tr><td>Forced contract</td><td><code>ABC</code> + <code>@abstractmethod</code></td></tr>
+                <tr><td>DTO / config</td><td><code>@dataclass</code> (frozen if immutable)</td></tr>
+                <tr><td>Factory</td><td><code>@classmethod</code> returning <code>cls(...)</code></td></tr>
+            </table>
+
+            <div class="info-box">
+                <h4>Next</h4>
+                <ul>
+                    <li>Same four pillars in JavaScript: <a href="/learn/javascript-oop">JavaScript OOP</a></li>
+                    <li>Descriptors, metaclasses, and protocols: <a href="/learn/python-advanced">Advanced Python</a></li>
+                    <li>How objects live in memory: <a href="/learn/python-how-it-works">How Python Works</a></li>
+                </ul>
+            </div>
         </section>
     </div>
 
     <script>
         function toggleSidebar() {
-            document.getElementById('sidebar').classList.toggle('active');
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('mobile-open');
+            sidebar.classList.toggle('active');
         }
+        document.querySelectorAll('.sidebar a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 1024) {
+                    const sidebar = document.getElementById('sidebar');
+                    sidebar.classList.remove('mobile-open');
+                    sidebar.classList.remove('active');
+                }
+            });
+        });
     </script>
 </body>
 </html>

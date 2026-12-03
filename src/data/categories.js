@@ -106,6 +106,7 @@ export const categories = [
         topics: [
             { id: 'javascript-basics', title: 'JavaScript Basics', file: 'Javascript/javascript-basics.html' },
             { id: 'javascript-objects', title: 'Objects', file: 'Javascript/javascript-objects.html' },
+            { id: 'javascript-oop', title: 'JavaScript OOP', file: 'Javascript/javascript-oop.html' },
             { id: 'javascript-arrays', title: 'Arrays', file: 'Javascript/javascript-arrays.html' },
             { id: 'javascript-functions', title: 'Functions', file: 'Javascript/javascript-functions.html' },
             { id: 'javascript-strings', title: 'Strings', file: 'Javascript/javascript-strings.html' },

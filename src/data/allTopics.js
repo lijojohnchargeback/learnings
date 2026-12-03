@@ -129,6 +129,16 @@ export const allTopicsData = {
                 estimatedTime: '8 hours'
             },
             {
+                id: 'javascript-oop',
+                name: 'JavaScript OOP',
+                description: 'OOP in detail — prototypes, classes, encapsulation, inheritance, polymorphism, and composition, with illustrations',
+                difficulty: 'intermediate',
+                htmlFile: '/html/Javascript/javascript-oop.html',
+                icon: '🏗️',
+                tags: ['oop', 'classes', 'prototypes', 'inheritance', 'encapsulation'],
+                estimatedTime: '7 hours'
+            },
+            {
                 id: 'javascript-arrays',
                 name: 'JavaScript Arrays',
                 description: 'Array methods, manipulation, and iteration',
@@ -261,12 +271,12 @@ export const allTopicsData = {
             {
                 id: 'python-oop',
                 name: 'Python OOP',
-                description: 'Classes, inheritance, encapsulation, dataclasses, and magic methods',
+                description: 'OOP in detail — classes, four pillars, MRO, dataclasses, and magic methods, with illustrations',
                 difficulty: 'intermediate',
                 htmlFile: '/html/Python/python-oop.html',
                 icon: '🏗️',
                 tags: ['python', 'oop', 'classes', 'inheritance'],
-                estimatedTime: '6 hours'
+                estimatedTime: '8 hours'
             },
             {
                 id: 'python-how-it-works',

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+  <title id="title">Additive and breaking API changes</title>
+  <desc id="desc">Additive fields can ship in the same version. Breaking changes need a new version and a migration window.</desc>
+  <rect width="1200" height="460" fill="#ffffff"/>
+  <text x="40" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">Change the API without breaking callers</text>
+  <text x="40" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">Old and new clients may call the API during the same deploy.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="36" y="112" width="540" height="290" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="306" y="155" text-anchor="middle" font-size="20" font-weight="700" fill="#14532d">Additive change</text>
+    <text x="70" y="205" font-size="15" fill="#166534">Add optional field priority</text>
+    <text x="70" y="240" font-size="15" fill="#166534">Old clients ignore the new field</text>
+    <text x="70" y="275" font-size="15" fill="#166534">New clients may send it</text>
+    <text x="70" y="320" font-size="15" fill="#15803d">Keep /v1/tickets</text>
+    <text x="70" y="360" font-size="14" fill="#334155">Document the new field and default.</text>
+
+    <rect x="624" y="112" width="540" height="290" rx="16" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="894" y="155" text-anchor="middle" font-size="20" font-weight="700" fill="#9a3412">Breaking change</text>
+    <text x="658" y="205" font-size="15" fill="#c2410c">Rename title to subject</text>
+    <text x="658" y="240" font-size="15" fill="#c2410c">Or make a field required</text>
+    <text x="658" y="275" font-size="15" fill="#c2410c">Old clients start failing</text>
+    <text x="658" y="320" font-size="15" fill="#9a3412">Ship /v2 and keep /v1</text>
+    <text x="658" y="360" font-size="14" fill="#334155">Publish a sunset date, then remove v1.</text>
+  </g>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">REST methods on one ticket resource</title>
+  <desc id="desc">GET, POST, PATCH, and DELETE act on tickets with different safety and retry rules.</desc>
+  <rect width="1200" height="420" fill="#ffffff"/>
+  <text x="40" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">REST methods are the verbs</text>
+  <text x="40" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">The URL stays a noun. The method says whether the call reads, creates, changes, or removes.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="36" y="115" width="270" height="230" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="171" y="165" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">GET</text>
+    <text x="171" y="205" text-anchor="middle" font-size="15" fill="#1d4ed8">Read ticket 42</text>
+    <text x="171" y="240" text-anchor="middle" font-size="14" fill="#1e40af">Safe to retry</text>
+    <text x="171" y="270" text-anchor="middle" font-size="14" fill="#1e40af">Does not change data</text>
+    <text x="171" y="305" text-anchor="middle" font-size="13" fill="#334155">200 or 404</text>
+
+    <rect x="324" y="115" width="270" height="230" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="459" y="165" text-anchor="middle" font-size="22" font-weight="700" fill="#14532d">POST</text>
+    <text x="459" y="205" text-anchor="middle" font-size="15" fill="#166534">Create a ticket</text>
+    <text x="459" y="240" text-anchor="middle" font-size="14" fill="#15803d">Not safe to retry</text>
+    <text x="459" y="270" text-anchor="middle" font-size="14" fill="#15803d">Needs idempotency key</text>
+    <text x="459" y="305" text-anchor="middle" font-size="13" fill="#334155">201 and new id</text>
+
+    <rect x="612" y="115" width="270" height="230" rx="16" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="747" y="165" text-anchor="middle" font-size="22" font-weight="700" fill="#9a3412">PATCH</text>
+    <text x="747" y="205" text-anchor="middle" font-size="15" fill="#c2410c">Change a few fields</text>
+    <text x="747" y="240" text-anchor="middle" font-size="14" fill="#9a3412">Send only what changed</text>
+    <text x="747" y="270" text-anchor="middle" font-size="14" fill="#9a3412">Same result if repeated</text>
+    <text x="747" y="305" text-anchor="middle" font-size="13" fill="#334155">200 and updated ticket</text>
+
+    <rect x="900" y="115" width="264" height="230" rx="16" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="1032" y="165" text-anchor="middle" font-size="22" font-weight="700" fill="#9f1239">DELETE</text>
+    <text x="1032" y="205" text-anchor="middle" font-size="15" fill="#be123c">Remove ticket 42</text>
+    <text x="1032" y="240" text-anchor="middle" font-size="14" fill="#9f1239">Safe to repeat</text>
+    <text x="1032" y="270" text-anchor="middle" font-size="14" fill="#9f1239">Second call stays deleted</text>
+    <text x="1032" y="305" text-anchor="middle" font-size="13" fill="#334155">204 or 404</text>
+  </g>
+</svg>

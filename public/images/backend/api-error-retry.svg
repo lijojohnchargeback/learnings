@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+  <title id="title">Error shape and safe retries</title>
+  <desc id="desc">Failed API calls return one error shape. Creates retry safely with an idempotency key.</desc>
+  <rect width="1200" height="460" fill="#ffffff"/>
+  <text x="40" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">Design errors and retries with the happy path</text>
+  <text x="40" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">A client should know which field failed, and whether it may send the same create again.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="36" y="112" width="540" height="280" rx="16" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="306" y="155" text-anchor="middle" font-size="20" font-weight="700" fill="#9f1239">One error envelope</text>
+    <text x="70" y="205" font-size="15" fill="#9f1239">400  { "code": "VALIDATION_ERROR",</text>
+    <text x="70" y="235" font-size="15" fill="#9f1239">      "message": "title is required",</text>
+    <text x="70" y="265" font-size="15" fill="#9f1239">      "field": "title",</text>
+    <text x="70" y="295" font-size="15" fill="#9f1239">      "requestId": "req_91c2" }</text>
+    <text x="70" y="350" font-size="14" fill="#334155">Same fields on 401, 403, 404, 409, and 429.</text>
+
+    <rect x="624" y="112" width="540" height="280" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="894" y="155" text-anchor="middle" font-size="20" font-weight="700" fill="#14532d">Safe create retry</text>
+    <text x="658" y="205" font-size="15" fill="#166534">POST /tickets</text>
+    <text x="658" y="235" font-size="15" fill="#166534">Idempotency-Key: pay_19</text>
+    <text x="658" y="280" font-size="15" fill="#15803d">First call creates ticket 42</text>
+    <text x="658" y="310" font-size="15" fill="#15803d">Retry with the same key</text>
+    <text x="658" y="340" font-size="15" fill="#15803d">returns ticket 42 again</text>
+    <text x="658" y="370" font-size="14" fill="#334155">No second ticket is created.</text>
+  </g>
+</svg>

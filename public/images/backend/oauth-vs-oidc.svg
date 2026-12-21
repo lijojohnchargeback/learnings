@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">OAuth versus OpenID Connect</title>
+  <desc id="desc">OAuth grants delegated API access. OpenID Connect adds login identity with an ID token.</desc>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="48" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700" fill="#0f172a">OAuth vs OpenID Connect</text>
+  <text x="48" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#64748b">OAuth answers “may this app call the API?” OpenID Connect answers “who is the user?”</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="48" y="130" width="520" height="340" rx="20" fill="#ecfeff" stroke="#67e8f9"/>
+    <text x="308" y="180" text-anchor="middle" font-size="26" font-weight="700" fill="#155e75">OAuth 2.0</text>
+    <text x="308" y="230" text-anchor="middle" font-size="16" fill="#0e7490">User consents to limited access</text>
+    <text x="308" y="262" text-anchor="middle" font-size="16" fill="#0e7490">App receives an access token</text>
+    <text x="308" y="294" text-anchor="middle" font-size="16" fill="#0e7490">API checks scopes</text>
+    <text x="308" y="350" text-anchor="middle" font-size="16" fill="#155e75">Authorization protocol</text>
+    <text x="308" y="390" text-anchor="middle" font-size="15" fill="#0e7490">Calendar app reading your events</text>
+
+    <rect x="632" y="130" width="520" height="340" rx="20" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="892" y="180" text-anchor="middle" font-size="26" font-weight="700" fill="#14532d">OpenID Connect</text>
+    <text x="892" y="230" text-anchor="middle" font-size="16" fill="#166534">Built on OAuth 2.0</text>
+    <text x="892" y="262" text-anchor="middle" font-size="16" fill="#166534">Adds an ID token with user claims</text>
+    <text x="892" y="294" text-anchor="middle" font-size="16" fill="#166534">App learns who signed in</text>
+    <text x="892" y="350" text-anchor="middle" font-size="16" fill="#14532d">Authentication layer</text>
+    <text x="892" y="390" text-anchor="middle" font-size="15" fill="#166534">Sign in with Google or company IdP</text>
+  </g>
+</svg>

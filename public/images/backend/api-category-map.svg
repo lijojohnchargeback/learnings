@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">API study map</title>
+  <desc id="desc">Study the API styles the caller sees, then follow one request through the server.</desc>
+  <rect width="1200" height="520" fill="#ffffff"/>
+  <text x="40" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">The API, in two passes</text>
+  <text x="40" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">First learn the contract the caller sees. Then follow one request inside the server.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="40" y="118" font-size="14" font-weight="700" fill="#1d4ed8">PASS 1 · WHAT THE CALLER SEES</text>
+    <rect x="36" y="136" width="150" height="120" rx="14" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="111" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">REST</text>
+    <text x="111" y="212" text-anchor="middle" font-size="13" fill="#1e40af">Resources</text>
+    <rect x="198" y="136" width="150" height="120" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="273" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Design</text>
+    <text x="273" y="212" text-anchor="middle" font-size="13" fill="#334155">Contract</text>
+    <rect x="360" y="136" width="150" height="120" rx="14" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="435" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="#5b21b6">GraphQL</text>
+    <text x="435" y="212" text-anchor="middle" font-size="13" fill="#6d28d9">Exact fields</text>
+    <rect x="522" y="136" width="150" height="120" rx="14" fill="#ecfeff" stroke="#67e8f9"/>
+    <text x="597" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="#155e75">gRPC</text>
+    <text x="597" y="212" text-anchor="middle" font-size="13" fill="#0e7490">Typed calls</text>
+    <rect x="684" y="136" width="150" height="120" rx="14" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="759" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="#5b21b6">Events</text>
+    <text x="759" y="212" text-anchor="middle" font-size="13" fill="#6d28d9">Later work</text>
+    <rect x="846" y="136" width="150" height="120" rx="14" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="921" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">Sockets</text>
+    <text x="921" y="212" text-anchor="middle" font-size="13" fill="#1e40af">Live updates</text>
+    <rect x="1008" y="136" width="156" height="120" rx="14" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="1086" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="#9a3412">Webhooks</text>
+    <text x="1086" y="212" text-anchor="middle" font-size="13" fill="#c2410c">Partner call</text>
+
+    <text x="40" y="300" font-size="14" font-weight="700" fill="#166534">PASS 2 · WHAT THE SERVER DOES WITH ONE CALL</text>
+    <rect x="36" y="318" width="150" height="120" rx="14" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="111" y="364" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">Route</text>
+    <text x="111" y="394" text-anchor="middle" font-size="13" fill="#166534">Match path</text>
+    <rect x="198" y="318" width="150" height="120" rx="14" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="273" y="364" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">Parse</text>
+    <text x="273" y="394" text-anchor="middle" font-size="13" fill="#166534">JSON in</text>
+    <rect x="360" y="318" width="150" height="120" rx="14" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="435" y="364" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">Validate</text>
+    <text x="435" y="394" text-anchor="middle" font-size="13" fill="#166534">Check input</text>
+    <rect x="522" y="318" width="150" height="120" rx="14" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="597" y="364" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">Middleware</text>
+    <text x="597" y="394" text-anchor="middle" font-size="13" fill="#166534">Auth, logs</text>
+    <rect x="684" y="318" width="150" height="120" rx="14" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="759" y="364" text-anchor="middle" font-size="16" font-weight="700" fill="#9a3412">Handler</text>
+    <text x="759" y="394" text-anchor="middle" font-size="13" fill="#c2410c">Do the work</text>
+    <rect x="846" y="318" width="150" height="120" rx="14" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="921" y="364" text-anchor="middle" font-size="16" font-weight="700" fill="#9f1239">Errors</text>
+    <text x="921" y="394" text-anchor="middle" font-size="13" fill="#be123c">One shape</text>
+    <rect x="1008" y="318" width="156" height="120" rx="14" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="1086" y="364" text-anchor="middle" font-size="16" font-weight="700" fill="#9a3412">Rate limit</text>
+    <text x="1086" y="394" text-anchor="middle" font-size="13" fill="#c2410c">Cap retries</text>
+    <text x="40" y="484" font-size="15" fill="#334155">Keep POST /tickets in mind. Every box should explain what it does to that call.</text>
+  </g>
+</svg>

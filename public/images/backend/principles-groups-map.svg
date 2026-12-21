@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+  <title id="title">Ten backend qualities in three groups</title>
+  <desc id="desc">Runtime qualities, protection qualities, and engineering qualities for a backend system.</desc>
+  <rect width="1200" height="640" fill="#ffffff"/>
+  <text x="48" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">Ten qualities, three groups</text>
+  <text x="48" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">Learn them in this order: keep the system running, protect it, then make it easy to change.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="40" y="120" width="360" height="400" rx="18" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="220" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">1. Runtime</text>
+    <text x="220" y="192" text-anchor="middle" font-size="14" fill="#1d4ed8">What users feel in production</text>
+    <rect x="70" y="220" width="300" height="60" rx="12" fill="#ffffff" stroke="#bfdbfe"/>
+    <text x="220" y="256" text-anchor="middle" font-size="18" font-weight="700" fill="#1e40af">Reliable</text>
+    <rect x="70" y="292" width="300" height="60" rx="12" fill="#ffffff" stroke="#bfdbfe"/>
+    <text x="220" y="328" text-anchor="middle" font-size="18" font-weight="700" fill="#1e40af">Scalable</text>
+    <rect x="70" y="364" width="300" height="60" rx="12" fill="#ffffff" stroke="#bfdbfe"/>
+    <text x="220" y="400" text-anchor="middle" font-size="18" font-weight="700" fill="#1e40af">Efficient</text>
+    <rect x="70" y="436" width="300" height="60" rx="12" fill="#ffffff" stroke="#bfdbfe"/>
+    <text x="220" y="472" text-anchor="middle" font-size="18" font-weight="700" fill="#1e40af">Monitorable</text>
+
+    <rect x="420" y="120" width="360" height="400" rx="18" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="600" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#9a3412">2. Protection</text>
+    <text x="600" y="192" text-anchor="middle" font-size="14" fill="#c2410c">Who can act, and which rules apply</text>
+    <rect x="450" y="250" width="300" height="90" rx="12" fill="#ffffff" stroke="#fed7aa"/>
+    <text x="600" y="290" text-anchor="middle" font-size="18" font-weight="700" fill="#9a3412">Secure</text>
+    <text x="600" y="318" text-anchor="middle" font-size="14" fill="#c2410c">Auth, encryption, audits</text>
+    <rect x="450" y="360" width="300" height="90" rx="12" fill="#ffffff" stroke="#fed7aa"/>
+    <text x="600" y="400" text-anchor="middle" font-size="18" font-weight="700" fill="#9a3412">Compliant</text>
+    <text x="600" y="428" text-anchor="middle" font-size="14" fill="#c2410c">Privacy, standards, reviews</text>
+
+    <rect x="800" y="120" width="360" height="400" rx="18" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="980" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#5b21b6">3. Engineering</text>
+    <text x="980" y="192" text-anchor="middle" font-size="14" fill="#6d28d9">How the team changes the system</text>
+    <rect x="830" y="220" width="300" height="60" rx="12" fill="#ffffff" stroke="#ddd6fe"/>
+    <text x="980" y="256" text-anchor="middle" font-size="18" font-weight="700" fill="#6d28d9">Maintainable</text>
+    <rect x="830" y="292" width="300" height="60" rx="12" fill="#ffffff" stroke="#ddd6fe"/>
+    <text x="980" y="328" text-anchor="middle" font-size="18" font-weight="700" fill="#6d28d9">Testable</text>
+    <rect x="830" y="364" width="300" height="60" rx="12" fill="#ffffff" stroke="#ddd6fe"/>
+    <text x="980" y="400" text-anchor="middle" font-size="18" font-weight="700" fill="#6d28d9">Extensible</text>
+    <rect x="830" y="436" width="300" height="60" rx="12" fill="#ffffff" stroke="#ddd6fe"/>
+    <text x="980" y="472" text-anchor="middle" font-size="18" font-weight="700" fill="#6d28d9">Documented</text>
+
+    <text x="48" y="575" font-size="16" fill="#334155">A backend can be fast and still fail users if it is unreliable, open, or impossible to change safely.</text>
+    <text x="48" y="605" font-size="16" fill="#334155">Use the groups as a checklist when you design a feature, review a pull request, or debug an incident.</text>
+  </g>
+</svg>

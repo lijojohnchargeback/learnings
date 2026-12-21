@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">Router matches method and path</title>
+  <desc id="desc">GET /tickets/42 matches the ticket item route. An unknown path returns 404.</desc>
+  <rect width="1200" height="400" fill="#ffffff"/>
+  <text x="40" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">Routing picks the handler</text>
+  <text x="40" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">The router matches HTTP method and path, then hands the request to middleware and a handler.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="36" y="120" width="250" height="200" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="161" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Request</text>
+    <text x="161" y="215" text-anchor="middle" font-size="14" fill="#334155">GET /tickets/42</text>
+    <text x="161" y="245" text-anchor="middle" font-size="14" fill="#475569">or GET /missing</text>
+
+    <path d="M300 220 h46" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M336 212 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="362" y="120" width="280" height="200" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="502" y="170" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">Router</text>
+    <text x="502" y="210" text-anchor="middle" font-size="14" fill="#1d4ed8">GET /tickets</text>
+    <text x="502" y="240" text-anchor="middle" font-size="14" fill="#1e40af">GET /tickets/:id</text>
+    <text x="502" y="270" text-anchor="middle" font-size="14" fill="#1e40af">POST /tickets</text>
+
+    <path d="M656 220 h46" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M692 212 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="718" y="110" width="210" height="100" rx="14" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="823" y="152" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">Ticket handler</text>
+    <text x="823" y="180" text-anchor="middle" font-size="13" fill="#166534">id = 42</text>
+
+    <rect x="718" y="230" width="210" height="100" rx="14" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="823" y="272" text-anchor="middle" font-size="16" font-weight="700" fill="#9f1239">No match</text>
+    <text x="823" y="300" text-anchor="middle" font-size="13" fill="#be123c">404 Not found</text>
+
+    <rect x="960" y="120" width="204" height="200" rx="16" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="1062" y="185" text-anchor="middle" font-size="18" font-weight="700" fill="#9a3412">Then</text>
+    <text x="1062" y="225" text-anchor="middle" font-size="14" fill="#c2410c">Auth and validate</text>
+    <text x="1062" y="255" text-anchor="middle" font-size="14" fill="#9a3412">before business logic</text>
+  </g>
+</svg>

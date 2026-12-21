@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">How JWT is used</title>
+  <desc id="desc">A JWT is issued after login and sent on later API requests for the server to verify.</desc>
+  <rect width="1200" height="500" fill="#ffffff"/>
+  <text x="48" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">How JWT is used</text>
+  <text x="48" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">Where: after login, on every API request from a mobile app, SPA, or microservice.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="40" y="130" width="250" height="240" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="165" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#14532d">1. Login succeeds</text>
+    <text x="165" y="230" text-anchor="middle" font-size="15" fill="#166534">Auth server signs a JWT</text>
+    <text x="165" y="270" text-anchor="middle" font-size="14" fill="#15803d">sub, role, exp</text>
+
+    <path d="M302 250 h32" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M326 243 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="338" y="130" width="250" height="240" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="463" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">2. App stores it</text>
+    <text x="463" y="230" text-anchor="middle" font-size="15" fill="#334155">Short-lived access token</text>
+    <text x="463" y="270" text-anchor="middle" font-size="14" fill="#475569">Sent as Bearer on calls</text>
+
+    <path d="M600 250 h32" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M624 243 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="636" y="130" width="250" height="240" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="761" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">3. API receives it</text>
+    <text x="761" y="230" text-anchor="middle" font-size="15" fill="#1d4ed8">Checks signature</text>
+    <text x="761" y="270" text-anchor="middle" font-size="14" fill="#1e40af">Checks exp, iss, aud</text>
+
+    <path d="M898 250 h32" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M922 243 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="934" y="130" width="226" height="240" rx="16" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="1047" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#5b21b6">4. Handler runs</text>
+    <text x="1047" y="230" text-anchor="middle" font-size="15" fill="#6d28d9">Knows user 1234</text>
+    <text x="1047" y="270" text-anchor="middle" font-size="14" fill="#6d28d9">Then RBAC checks role</text>
+
+    <text x="48" y="430" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#334155">Used as the proof on the wire. Login already happened; the JWT carries that proof to the API.</text>
+  </g>
+</svg>

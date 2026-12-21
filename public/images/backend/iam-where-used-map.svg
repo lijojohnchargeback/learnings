@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Where IAM acronyms are used</title>
+  <desc id="desc">A company system map showing where IAM, SCIM, SSO, MFA, SAML, OAuth, JWT, RBAC, and PAM are used.</desc>
+  <rect width="1200" height="700" fill="#ffffff"/>
+  <text x="48" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">Where each acronym is used</text>
+  <text x="48" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">Follow one employee from hire day to an admin action. Each box is a different place in the system.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="40" y="120" width="210" height="150" rx="16" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="145" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#92400e">1. Hire day</text>
+    <text x="145" y="195" text-anchor="middle" font-size="22" font-weight="700" fill="#b45309">SCIM</text>
+    <text x="145" y="225" text-anchor="middle" font-size="14" fill="#78350f">HR creates the account</text>
+    <text x="145" y="248" text-anchor="middle" font-size="14" fill="#78350f">in every connected app</text>
+
+    <path d="M258 195 h28" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M278 188 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="290" y="120" width="210" height="150" rx="16" fill="#f0fdfa" stroke="#5eead4"/>
+    <text x="395" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#115e59">2. Login screen</text>
+    <text x="395" y="195" text-anchor="middle" font-size="22" font-weight="700" fill="#0f766e">SSO + MFA</text>
+    <text x="395" y="225" text-anchor="middle" font-size="14" fill="#134e4a">One company login</text>
+    <text x="395" y="248" text-anchor="middle" font-size="14" fill="#134e4a">plus a second factor</text>
+
+    <path d="M508 195 h28" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M528 188 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="540" y="120" width="210" height="150" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="645" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">3. Open an app</text>
+    <text x="645" y="195" text-anchor="middle" font-size="22" font-weight="700" fill="#1d4ed8">SAML / OAuth</text>
+    <text x="645" y="225" text-anchor="middle" font-size="14" fill="#1e40af">The app trusts the IdP</text>
+    <text x="645" y="248" text-anchor="middle" font-size="14" fill="#1e40af">using the company login</text>
+
+    <path d="M758 195 h28" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M778 188 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="790" y="120" width="180" height="150" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="880" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#14532d">4. Call the API</text>
+    <text x="880" y="195" text-anchor="middle" font-size="22" font-weight="700" fill="#15803d">JWT</text>
+    <text x="880" y="225" text-anchor="middle" font-size="14" fill="#166534">Token rides on</text>
+    <text x="880" y="248" text-anchor="middle" font-size="14" fill="#166534">each request</text>
+
+    <path d="M978 195 h28" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M998 188 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="1010" y="120" width="150" height="150" rx="16" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="1085" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#5b21b6">5. Action</text>
+    <text x="1085" y="195" text-anchor="middle" font-size="22" font-weight="700" fill="#6d28d9">RBAC</text>
+    <text x="1085" y="225" text-anchor="middle" font-size="14" fill="#6d28d9">Role decides</text>
+    <text x="1085" y="248" text-anchor="middle" font-size="14" fill="#6d28d9">allow or deny</text>
+
+    <rect x="40" y="320" width="540" height="180" rx="16" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="310" y="365" text-anchor="middle" font-size="18" font-weight="700" fill="#9f1239">6. Admin or production change</text>
+    <text x="310" y="405" text-anchor="middle" font-size="24" font-weight="700" fill="#be123c">PAM</text>
+    <text x="310" y="440" text-anchor="middle" font-size="15" fill="#9f1239">Used only when someone needs powerful access:</text>
+    <text x="310" y="466" text-anchor="middle" font-size="15" fill="#9f1239">vault the secret, grant it for a short time, record the session.</text>
+
+    <rect x="620" y="320" width="540" height="180" rx="16" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="890" y="365" text-anchor="middle" font-size="18" font-weight="700" fill="#5b21b6">The umbrella around all of this</text>
+    <text x="890" y="405" text-anchor="middle" font-size="24" font-weight="700" fill="#6d28d9">IAM</text>
+    <text x="890" y="440" text-anchor="middle" font-size="15" fill="#5b21b6">Used in the identity system itself:</text>
+    <text x="890" y="466" text-anchor="middle" font-size="15" fill="#5b21b6">users, groups, roles, app access, reviews, and offboarding.</text>
+
+    <rect x="40" y="530" width="1120" height="130" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="64" y="575" font-size="16" font-weight="700" fill="#0f172a">How to read the map</text>
+    <text x="64" y="610" font-size="15" fill="#334155">SCIM is used before anyone logs in. SSO and MFA are used at login. SAML or OAuth is used when an app trusts that login.</text>
+    <text x="64" y="636" font-size="15" fill="#334155">JWT is used on API calls. RBAC is used when the API decides the action. PAM is used for admin power. IAM manages the whole lifecycle.</text>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">Start from the API you already know</title>
+  <desc id="desc">An API call sits in the center. Identity, data, network, scale, and DevOps sit around that call.</desc>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="48" y="48" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">You already know the API. Walk outward from it.</text>
+  <text x="48" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">Start with the request you can already read. Then learn each layer that makes that request real.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="430" y="210" width="340" height="160" rx="18" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="600" y="255" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">The API you know</text>
+    <text x="600" y="290" text-anchor="middle" font-size="15" fill="#1d4ed8">POST /tickets</text>
+    <text x="600" y="318" text-anchor="middle" font-size="14" fill="#1e40af">JSON in, status and JSON out</text>
+
+    <rect x="48" y="120" width="250" height="110" rx="14" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="173" y="162" text-anchor="middle" font-size="16" font-weight="700" fill="#9f1239">Identity</text>
+    <text x="173" y="190" text-anchor="middle" font-size="13" fill="#be123c">Who called this API?</text>
+
+    <rect x="902" y="120" width="250" height="110" rx="14" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="1027" y="162" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">Behind the API</text>
+    <text x="1027" y="190" text-anchor="middle" font-size="13" fill="#166534">Database, cache, jobs</text>
+
+    <rect x="48" y="360" width="250" height="110" rx="14" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="173" y="402" text-anchor="middle" font-size="16" font-weight="700" fill="#9a3412">Networking</text>
+    <text x="173" y="430" text-anchor="middle" font-size="13" fill="#c2410c">DNS, TLS, load balancer</text>
+
+    <rect x="475" y="420" width="250" height="110" rx="14" fill="#ecfeff" stroke="#67e8f9"/>
+    <text x="600" y="462" text-anchor="middle" font-size="16" font-weight="700" fill="#155e75">How it scales</text>
+    <text x="600" y="490" text-anchor="middle" font-size="13" fill="#0e7490">One server, then many</text>
+
+    <rect x="902" y="360" width="250" height="110" rx="14" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="1027" y="402" text-anchor="middle" font-size="16" font-weight="700" fill="#5b21b6">DevOps</text>
+    <text x="1027" y="430" text-anchor="middle" font-size="13" fill="#6d28d9">Ship, check, roll back</text>
+  </g>
+</svg>

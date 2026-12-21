@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">RBAC, SCIM, and PAM</title>
+  <desc id="desc">RBAC maps roles to permissions, SCIM syncs accounts, and PAM limits privileged access.</desc>
+  <rect width="1200" height="620" fill="#ffffff"/>
+  <text x="48" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700" fill="#0f172a">RBAC, SCIM, and PAM</text>
+  <text x="48" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#64748b">Authorize everyday access, keep accounts in sync, and lock down admin power.</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="40" y="120" width="360" height="420" rx="20" fill="#f0fdfa" stroke="#5eead4"/>
+    <text x="220" y="165" text-anchor="middle" font-size="24" font-weight="700" fill="#115e59">RBAC</text>
+    <text x="220" y="195" text-anchor="middle" font-size="15" fill="#0f766e">Permissions attach to roles</text>
+    <rect x="70" y="220" width="300" height="36" rx="8" fill="#ccfbf1"/>
+    <text x="90" y="244" font-size="14" font-weight="700" fill="#115e59">Role</text>
+    <text x="180" y="244" font-size="14" font-weight="700" fill="#115e59">Read</text>
+    <text x="240" y="244" font-size="14" font-weight="700" fill="#115e59">Write</text>
+    <text x="310" y="244" font-size="14" font-weight="700" fill="#115e59">Delete</text>
+    <text x="90" y="286" font-size="15" fill="#134e4a">Viewer</text>
+    <text x="190" y="286" font-size="16" fill="#15803d">Yes</text>
+    <text x="250" y="286" font-size="16" fill="#be123c">No</text>
+    <text x="320" y="286" font-size="16" fill="#be123c">No</text>
+    <text x="90" y="326" font-size="15" fill="#134e4a">Editor</text>
+    <text x="190" y="326" font-size="16" fill="#15803d">Yes</text>
+    <text x="250" y="326" font-size="16" fill="#15803d">Yes</text>
+    <text x="320" y="326" font-size="16" fill="#be123c">No</text>
+    <text x="90" y="366" font-size="15" fill="#134e4a">Admin</text>
+    <text x="190" y="366" font-size="16" fill="#15803d">Yes</text>
+    <text x="250" y="366" font-size="16" fill="#15803d">Yes</text>
+    <text x="320" y="366" font-size="16" fill="#15803d">Yes</text>
+    <text x="220" y="430" text-anchor="middle" font-size="15" fill="#115e59">Check the role on the server</text>
+    <text x="220" y="458" text-anchor="middle" font-size="15" fill="#115e59">before the handler runs.</text>
+    <text x="220" y="500" text-anchor="middle" font-size="14" fill="#0f766e">Add ABAC when roles explode.</text>
+
+    <rect x="420" y="120" width="360" height="420" rx="20" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="600" y="165" text-anchor="middle" font-size="24" font-weight="700" fill="#92400e">SCIM</text>
+    <text x="600" y="195" text-anchor="middle" font-size="15" fill="#b45309">Account lifecycle API</text>
+    <rect x="470" y="225" width="260" height="48" rx="12" fill="#fff" stroke="#fcd34d"/>
+    <text x="600" y="255" text-anchor="middle" font-size="15" fill="#78350f">HR / IdP sends events</text>
+    <path d="M600 273 v28" stroke="#d97706" stroke-width="3"/>
+    <rect x="470" y="305" width="260" height="48" rx="12" fill="#fff" stroke="#fcd34d"/>
+    <text x="600" y="335" text-anchor="middle" font-size="15" fill="#78350f">Create or update the user</text>
+    <path d="M600 353 v28" stroke="#d97706" stroke-width="3"/>
+    <rect x="470" y="385" width="260" height="48" rx="12" fill="#fff" stroke="#fcd34d"/>
+    <text x="600" y="415" text-anchor="middle" font-size="15" fill="#78350f">Disable the account on leave</text>
+    <text x="600" y="470" text-anchor="middle" font-size="15" fill="#92400e">SSO without SCIM leaves</text>
+    <text x="600" y="498" text-anchor="middle" font-size="15" fill="#92400e">stale accounts behind.</text>
+
+    <rect x="800" y="120" width="360" height="420" rx="20" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="980" y="165" text-anchor="middle" font-size="24" font-weight="700" fill="#9f1239">PAM</text>
+    <text x="980" y="195" text-anchor="middle" font-size="15" fill="#be123c">Privileged access controls</text>
+    <rect x="850" y="225" width="260" height="56" rx="12" fill="#fff" stroke="#fda4af"/>
+    <text x="980" y="258" text-anchor="middle" font-size="15" fill="#9f1239">Vault and rotate secrets</text>
+    <rect x="850" y="297" width="260" height="56" rx="12" fill="#fff" stroke="#fda4af"/>
+    <text x="980" y="330" text-anchor="middle" font-size="15" fill="#9f1239">Just-in-time admin role</text>
+    <rect x="850" y="369" width="260" height="56" rx="12" fill="#fff" stroke="#fda4af"/>
+    <text x="980" y="402" text-anchor="middle" font-size="15" fill="#9f1239">Record and audit the session</text>
+    <text x="980" y="470" text-anchor="middle" font-size="15" fill="#9f1239">Standing admin access</text>
+    <text x="980" y="498" text-anchor="middle" font-size="15" fill="#9f1239">is how breaches spread.</text>
+  </g>
+</svg>

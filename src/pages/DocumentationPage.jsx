@@ -206,10 +206,11 @@ function DocumentationPage() {
     const isSocketIoTopic = topicId === 'socket-io';
     const isMessageQueueTopic = topicId === 'message-queue';
     const isHtmlGuideTopic = topicId === 'html-guide';
-    const docThemeClass = isAwsTopic ? ' doc-aws' : isGcpTopic ? ' doc-gcp' : isDockerTopic ? ' doc-docker' : isNodejsTopic ? ' doc-nodejs' : isSystemDesignTopic ? ' doc-system-design' : isLlmTopic ? ' doc-llm' : isPaiGenAiTopic ? ' doc-pai-genai' : isSocketIoTopic ? ' doc-socketio' : isMessageQueueTopic ? ' doc-message-queue' : '';
+    const isBackendSystemTopic = topicId === 'backend-system';
+    const docThemeClass = isAwsTopic ? ' doc-aws' : isGcpTopic ? ' doc-gcp' : isDockerTopic ? ' doc-docker' : isNodejsTopic ? ' doc-nodejs' : isSystemDesignTopic ? ' doc-system-design' : isLlmTopic ? ' doc-llm' : isPaiGenAiTopic ? ' doc-pai-genai' : isSocketIoTopic ? ' doc-socketio' : isMessageQueueTopic ? ' doc-message-queue' : isBackendSystemTopic ? ' doc-backend' : '';
     const isAwsComputeTopic = topicId === 'aws-compute';
     const isGcpComputeTopic = topicId === 'gcp-compute';
-    const hasHeroCover = topicId === 'aws-overview' || isAwsComputeTopic || topicId === 'gcp-overview' || isGcpComputeTopic || isNodejsTopic || isSystemDesignTopic || isLlmTopic || isPaiGenAiTopic || isJsHowItWorksTopic || isJsExtraTopic || isSocketIoTopic || isMessageQueueTopic || isHtmlGuideTopic;
+    const hasHeroCover = topicId === 'aws-overview' || isAwsComputeTopic || topicId === 'gcp-overview' || isGcpComputeTopic || isNodejsTopic || isSystemDesignTopic || isLlmTopic || isPaiGenAiTopic || isJsHowItWorksTopic || isJsExtraTopic || isSocketIoTopic || isMessageQueueTopic || isHtmlGuideTopic || isBackendSystemTopic;
 
     const sectionCount = pageSections.reduce((sum, section) => sum + section.links.length, 0);
 
@@ -406,6 +407,24 @@ function DocumentationPage() {
                                 />
                             </div>
                         )}
+                        {isBackendSystemTopic && (
+                            <>
+                                <div className="doc-hero-cover">
+                                    <img
+                                        src="/images/backend/client-perspective.svg"
+                                        alt="Client perspective: the browser sends an HTTP request through DNS, TCP, and TLS, then receives a status code and body"
+                                    />
+                                    <p className="doc-hero-caption">Client perspective. The full request, response, and path the client travels.</p>
+                                </div>
+                                <div className="doc-hero-cover">
+                                    <img
+                                        src="/images/backend/developer-perspective.svg"
+                                        alt="Developer perspective: OSI model, DNS network, cloud path, server request, data, scale, DevOps, operations, and the ten qualities"
+                                    />
+                                    <p className="doc-hero-caption">Developer perspective. OSI, DNS, cloud, server, data, and operations in one full-width picture.</p>
+                                </div>
+                            </>
+                        )}
                         <div className={hasHeroCover ? 'doc-header-copy' : undefined}>
                             <div className="doc-breadcrumb">
                                 <span onClick={() => navigate('/')}>Dashboard</span>
@@ -523,7 +542,7 @@ function DocumentationPage() {
                                     {topic.categoryIcon} {topic.category} Specialist
                                 </span>
                                 <span className="doc-read-time">
-                                    {topicId === 'aws-overview' || topicId === 'gcp-overview' ? '45 min read' : isAwsComputeTopic || isGcpComputeTopic ? '30 min read' : topicId === 'docker' ? '40 min read' : topicId === 'backend-system' ? '25 min read' : topicId === 'essential-engineering-concepts' ? '35 min read' : isNodejsTopic ? '40 min read' : isSystemDesignTopic ? '35 min read' : isLlmTopic || isAiFundamentalsTopic || isPaiGenAiTopic || isJsHowItWorksTopic || isJsExtraTopic || isSocketIoTopic || isMessageQueueTopic || isHtmlGuideTopic ? '40 min read' : '12 min read'}
+                                    {topicId === 'aws-overview' || topicId === 'gcp-overview' ? '45 min read' : isAwsComputeTopic || isGcpComputeTopic ? '30 min read' : topicId === 'docker' ? '40 min read' : topicId === 'backend-system' ? '140 min read' : topicId === 'essential-engineering-concepts' ? '35 min read' : isNodejsTopic ? '40 min read' : isSystemDesignTopic ? '35 min read' : isLlmTopic || isAiFundamentalsTopic || isPaiGenAiTopic || isJsHowItWorksTopic || isJsExtraTopic || isSocketIoTopic || isMessageQueueTopic || isHtmlGuideTopic ? '40 min read' : '12 min read'}
                                 </span>
                                 <span className="doc-read-time">
                                     {topicId === 'aws-overview' || topicId === 'gcp-overview' ? 'Visual Deep Dive' : isAwsComputeTopic || isGcpComputeTopic || topicId === 'docker' || isMessageQueueTopic || isHtmlGuideTopic ? 'Illustrated Guide' : topicId === 'backend-system' || topicId === 'essential-engineering-concepts' || isNodejsTopic || isSystemDesignTopic || isLlmTopic || isAiFundamentalsTopic || isPaiGenAiTopic || isJsHowItWorksTopic || isJsExtraTopic || isSocketIoTopic ? 'Illustrated Guide' : 'Advanced Level'}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-labelledby="title desc">
+  <title id="title">Choose an API style by caller and job</title>
+  <desc id="desc">REST, GraphQL, gRPC, and events fit different callers and jobs.</desc>
+  <rect width="1200" height="480" fill="#ffffff"/>
+  <text x="40" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">Pick the style from the caller and the job</text>
+  <text x="40" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">One product can use more than one style. Keep each contract consistent.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="28" y="110" width="275" height="300" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="165" y="155" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">REST</text>
+    <text x="165" y="200" text-anchor="middle" font-size="14" fill="#1d4ed8">Public and app APIs</text>
+    <text x="165" y="232" text-anchor="middle" font-size="14" fill="#1e40af">Resources and HTTP verbs</text>
+    <text x="165" y="264" text-anchor="middle" font-size="14" fill="#1e40af">GET /tickets/42</text>
+    <text x="165" y="310" text-anchor="middle" font-size="13" fill="#334155">Easy to cache and debug</text>
+    <text x="165" y="338" text-anchor="middle" font-size="13" fill="#334155">Watch nested over-fetch</text>
+
+    <rect x="319" y="110" width="275" height="300" rx="16" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="456" y="155" text-anchor="middle" font-size="20" font-weight="700" fill="#5b21b6">GraphQL</text>
+    <text x="456" y="200" text-anchor="middle" font-size="14" fill="#6d28d9">Flexible client reads</text>
+    <text x="456" y="232" text-anchor="middle" font-size="14" fill="#5b21b6">One query, nested fields</text>
+    <text x="456" y="264" text-anchor="middle" font-size="14" fill="#5b21b6">ticket + comments</text>
+    <text x="456" y="310" text-anchor="middle" font-size="13" fill="#334155">Limit query depth and cost</text>
+    <text x="456" y="338" text-anchor="middle" font-size="13" fill="#334155">Cache is harder</text>
+
+    <rect x="610" y="110" width="275" height="300" rx="16" fill="#ecfeff" stroke="#67e8f9"/>
+    <text x="747" y="155" text-anchor="middle" font-size="20" font-weight="700" fill="#155e75">gRPC</text>
+    <text x="747" y="200" text-anchor="middle" font-size="14" fill="#0e7490">Internal service calls</text>
+    <text x="747" y="232" text-anchor="middle" font-size="14" fill="#155e75">Protobuf over HTTP/2</text>
+    <text x="747" y="264" text-anchor="middle" font-size="14" fill="#155e75">Low latency RPC</text>
+    <text x="747" y="310" text-anchor="middle" font-size="13" fill="#334155">Needs a gateway for browsers</text>
+    <text x="747" y="338" text-anchor="middle" font-size="13" fill="#334155">Strong typed contracts</text>
+
+    <rect x="901" y="110" width="271" height="300" rx="16" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="1036" y="155" text-anchor="middle" font-size="20" font-weight="700" fill="#9a3412">Events</text>
+    <text x="1036" y="200" text-anchor="middle" font-size="14" fill="#c2410c">Work after the response</text>
+    <text x="1036" y="232" text-anchor="middle" font-size="14" fill="#9a3412">Queue, webhook, SSE</text>
+    <text x="1036" y="264" text-anchor="middle" font-size="14" fill="#9a3412">ticket.created</text>
+    <text x="1036" y="310" text-anchor="middle" font-size="13" fill="#334155">Handle duplicates</text>
+    <text x="1036" y="338" text-anchor="middle" font-size="13" fill="#334155">Document the event body</text>
+  </g>
+</svg>

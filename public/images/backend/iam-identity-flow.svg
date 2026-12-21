@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">How IAM pieces fit</title>
+  <desc id="desc">Flow from SCIM provisioning through SSO, federation, tokens, RBAC, and PAM.</desc>
+  <rect width="1200" height="520" fill="#ffffff"/>
+  <text x="48" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700" fill="#0f172a">How the IAM pieces fit</text>
+  <text x="48" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#64748b">A typical enterprise path from onboarding to a protected API call.</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="40" y="130" width="170" height="250" rx="18" fill="#fff7ed" stroke="#fdba74"/>
+    <circle cx="125" cy="175" r="22" fill="#ea580c"/>
+    <text x="125" y="182" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">1</text>
+    <text x="125" y="230" text-anchor="middle" font-size="22" font-weight="700" fill="#9a3412">SCIM</text>
+    <text x="125" y="262" text-anchor="middle" font-size="15" fill="#7c2d12">Create the user</text>
+    <text x="125" y="286" text-anchor="middle" font-size="14" fill="#9a3412">Hire / leave sync</text>
+
+    <path d="M218 255 h28" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M240 248 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="250" y="130" width="170" height="250" rx="18" fill="#f0fdfa" stroke="#5eead4"/>
+    <circle cx="335" cy="175" r="22" fill="#0d9488"/>
+    <text x="335" y="182" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">2</text>
+    <text x="335" y="230" text-anchor="middle" font-size="22" font-weight="700" fill="#115e59">SSO + MFA</text>
+    <text x="335" y="262" text-anchor="middle" font-size="15" fill="#134e4a">Prove the user</text>
+    <text x="335" y="286" text-anchor="middle" font-size="14" fill="#0f766e">One login, 2nd factor</text>
+
+    <path d="M428 255 h28" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M450 248 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="460" y="130" width="170" height="250" rx="18" fill="#eff6ff" stroke="#93c5fd"/>
+    <circle cx="545" cy="175" r="22" fill="#2563eb"/>
+    <text x="545" y="182" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">3</text>
+    <text x="545" y="230" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">SAML / OIDC</text>
+    <text x="545" y="262" text-anchor="middle" font-size="15" fill="#1e40af">Federate the proof</text>
+    <text x="545" y="286" text-anchor="middle" font-size="14" fill="#1d4ed8">IdP to each app</text>
+
+    <path d="M638 255 h28" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M660 248 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="670" y="130" width="170" height="250" rx="18" fill="#f0fdf4" stroke="#86efac"/>
+    <circle cx="755" cy="175" r="22" fill="#16a34a"/>
+    <text x="755" y="182" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">4</text>
+    <text x="755" y="230" text-anchor="middle" font-size="22" font-weight="700" fill="#14532d">JWT</text>
+    <text x="755" y="262" text-anchor="middle" font-size="15" fill="#166534">Carry identity</text>
+    <text x="755" y="286" text-anchor="middle" font-size="14" fill="#15803d">Or a server session</text>
+
+    <path d="M848 255 h28" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M870 248 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="880" y="130" width="130" height="250" rx="18" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <circle cx="945" cy="175" r="22" fill="#7c3aed"/>
+    <text x="945" y="182" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">5</text>
+    <text x="945" y="230" text-anchor="middle" font-size="22" font-weight="700" fill="#5b21b6">RBAC</text>
+    <text x="945" y="262" text-anchor="middle" font-size="15" fill="#6d28d9">Check roles</text>
+    <text x="945" y="286" text-anchor="middle" font-size="14" fill="#7c3aed">Allow or deny</text>
+
+    <path d="M1018 255 h22" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M1034 248 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="1048" y="130" width="112" height="250" rx="18" fill="#fff1f2" stroke="#fda4af"/>
+    <circle cx="1104" cy="175" r="22" fill="#be123c"/>
+    <text x="1104" y="182" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">6</text>
+    <text x="1104" y="230" text-anchor="middle" font-size="22" font-weight="700" fill="#9f1239">PAM</text>
+    <text x="1104" y="262" text-anchor="middle" font-size="14" fill="#be123c">Admin only</text>
+    <text x="1104" y="284" text-anchor="middle" font-size="14" fill="#be123c">when needed</text>
+  </g>
+
+  <rect x="40" y="420" width="1120" height="64" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="64" y="458" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#334155">Provisioning, login, federation, tokens, authorization, and privileged access stay separate on purpose.</text>
+</svg>

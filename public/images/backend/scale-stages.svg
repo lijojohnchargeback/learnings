@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">How an API scales in four stages</title>
+  <desc id="desc">One API server, then a load balancer with many servers, then cache and replicas, then queues and workers.</desc>
+  <rect width="1200" height="620" fill="#ffffff"/>
+  <text x="40" y="44" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">How the same API scales</text>
+  <text x="40" y="74" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">The endpoint stays POST /tickets. The picture behind it grows.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="28" y="100" width="560" height="230" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="48" y="132" font-size="16" font-weight="700" fill="#0f172a">Stage 1. One server</text>
+    <rect x="56" y="160" width="120" height="70" rx="10" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="116" y="202" text-anchor="middle" font-size="14" fill="#334155">Client</text>
+    <rect x="230" y="160" width="140" height="70" rx="10" fill="#dbeafe" stroke="#93c5fd"/>
+    <text x="300" y="202" text-anchor="middle" font-size="14" fill="#1e3a8a">1 API server</text>
+    <rect x="424" y="160" width="130" height="70" rx="10" fill="#dcfce7" stroke="#86efac"/>
+    <text x="489" y="202" text-anchor="middle" font-size="14" fill="#14532d">Database</text>
+    <text x="48" y="270" font-size="14" fill="#475569">Fine for early traffic. One crash takes the API down.</text>
+    <text x="48" y="296" font-size="14" fill="#475569">CPU, memory, and the database share one machine or a pair.</text>
+
+    <rect x="612" y="100" width="560" height="230" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="632" y="132" font-size="16" font-weight="700" fill="#1e3a8a">Stage 2. Many API servers</text>
+    <rect x="640" y="155" width="110" height="54" rx="10" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="695" y="188" text-anchor="middle" font-size="13" fill="#1e3a8a">Load balancer</text>
+    <rect x="780" y="148" width="110" height="40" rx="8" fill="#dbeafe"/>
+    <text x="835" y="174" text-anchor="middle" font-size="13" fill="#1e3a8a">API 1</text>
+    <rect x="780" y="196" width="110" height="40" rx="8" fill="#dbeafe"/>
+    <text x="835" y="222" text-anchor="middle" font-size="13" fill="#1e3a8a">API 2</text>
+    <rect x="910" y="172" width="110" height="40" rx="8" fill="#dbeafe"/>
+    <text x="965" y="198" text-anchor="middle" font-size="13" fill="#1e3a8a">API 3</text>
+    <rect x="1040" y="172" width="100" height="40" rx="8" fill="#dcfce7"/>
+    <text x="1090" y="198" text-anchor="middle" font-size="13" fill="#14532d">Database</text>
+    <text x="632" y="270" font-size="14" fill="#1e40af">Any healthy server can take the next request.</text>
+    <text x="632" y="296" font-size="14" fill="#1e40af">Sessions must live in Redis or the database, not on one disk.</text>
+
+    <rect x="28" y="350" width="560" height="230" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="48" y="382" font-size="16" font-weight="700" fill="#14532d">Stage 3. Faster reads</text>
+    <rect x="56" y="410" width="120" height="54" rx="10" fill="#ffffff" stroke="#86efac"/>
+    <text x="116" y="443" text-anchor="middle" font-size="13" fill="#14532d">API servers</text>
+    <rect x="210" y="410" width="120" height="54" rx="10" fill="#ffedd5" stroke="#fdba74"/>
+    <text x="270" y="443" text-anchor="middle" font-size="13" fill="#9a3412">Cache</text>
+    <rect x="364" y="400" width="190" height="36" rx="8" fill="#dcfce7"/>
+    <text x="459" y="424" text-anchor="middle" font-size="13" fill="#14532d">Read replica</text>
+    <rect x="364" y="446" width="190" height="36" rx="8" fill="#bbf7d0"/>
+    <text x="459" y="470" text-anchor="middle" font-size="13" fill="#14532d">Primary writes</text>
+    <text x="48" y="520" font-size="14" fill="#166534">Hot GET /tickets reads avoid the primary database.</text>
+    <text x="48" y="546" font-size="14" fill="#166534">Writes still go to the primary, then replicas catch up.</text>
+
+    <rect x="612" y="350" width="560" height="230" rx="16" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="632" y="382" font-size="16" font-weight="700" fill="#5b21b6">Stage 4. Slow work leaves the API</text>
+    <rect x="640" y="410" width="130" height="54" rx="10" fill="#ffffff" stroke="#c4b5fd"/>
+    <text x="705" y="443" text-anchor="middle" font-size="13" fill="#5b21b6">POST /tickets</text>
+    <rect x="800" y="410" width="120" height="54" rx="10" fill="#ede9fe" stroke="#c4b5fd"/>
+    <text x="860" y="443" text-anchor="middle" font-size="13" fill="#5b21b6">Queue</text>
+    <rect x="950" y="400" width="180" height="36" rx="8" fill="#ddd6fe"/>
+    <text x="1040" y="424" text-anchor="middle" font-size="13" fill="#5b21b6">Email worker</text>
+    <rect x="950" y="446" width="180" height="36" rx="8" fill="#ddd6fe"/>
+    <text x="1040" y="470" text-anchor="middle" font-size="13" fill="#5b21b6">Search indexer</text>
+    <text x="632" y="520" font-size="14" fill="#6d28d9">The API returns 201 quickly. Workers finish email and search.</text>
+    <text x="632" y="546" font-size="14" fill="#6d28d9">Add workers when the queue grows, not only API servers.</text>
+  </g>
+</svg>

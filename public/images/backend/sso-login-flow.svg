@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">Single Sign-On flow</title>
+  <desc id="desc">A user logs in once at the identity provider and opens many apps without another password.</desc>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="48" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700" fill="#0f172a">Single Sign-On</text>
+  <text x="48" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#64748b">One IdP login unlocks every connected application.</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="48" y="140" width="220" height="280" rx="20" fill="#f8fafc" stroke="#cbd5e1"/>
+    <circle cx="158" cy="210" r="36" fill="#dbeafe"/>
+    <circle cx="158" cy="198" r="12" fill="#2563eb"/>
+    <path d="M132 242 c8-18 44-18 52 0" fill="#2563eb"/>
+    <text x="158" y="280" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">User</text>
+    <text x="158" y="310" text-anchor="middle" font-size="15" fill="#475569">Logs in once</text>
+    <text x="158" y="334" text-anchor="middle" font-size="15" fill="#475569">Password + MFA</text>
+
+    <path d="M280 280 h50" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M322 272 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="340" y="140" width="260" height="280" rx="20" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="470" y="190" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Identity Provider</text>
+    <text x="470" y="220" text-anchor="middle" font-size="15" fill="#1d4ed8">Okta, Entra ID, Google</text>
+    <rect x="380" y="250" width="180" height="44" rx="10" fill="#2563eb"/>
+    <text x="470" y="278" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">IdP session</text>
+    <text x="470" y="330" text-anchor="middle" font-size="15" fill="#1e40af">Issues trusted proof</text>
+    <text x="470" y="356" text-anchor="middle" font-size="15" fill="#1e40af">SAML or OIDC</text>
+
+    <path d="M612 220 h50" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M612 280 h50" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M612 340 h50" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M654 212 l12 8 -12 8" fill="#94a3b8"/>
+    <path d="M654 272 l12 8 -12 8" fill="#94a3b8"/>
+    <path d="M654 332 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="680" y="140" width="220" height="80" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="790" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#14532d">HR app</text>
+    <text x="790" y="200" text-anchor="middle" font-size="14" fill="#166534">No second password</text>
+
+    <rect x="680" y="240" width="220" height="80" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="790" y="275" text-anchor="middle" font-size="20" font-weight="700" fill="#14532d">Git</text>
+    <text x="790" y="300" text-anchor="middle" font-size="14" fill="#166534">Trusts the IdP proof</text>
+
+    <rect x="680" y="340" width="220" height="80" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="790" y="375" text-anchor="middle" font-size="20" font-weight="700" fill="#14532d">Internal tools</text>
+    <text x="790" y="400" text-anchor="middle" font-size="14" fill="#166534">Own short app session</text>
+
+    <rect x="930" y="190" width="220" height="180" rx="18" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="1040" y="240" text-anchor="middle" font-size="18" font-weight="700" fill="#9a3412">Disable once</text>
+    <text x="1040" y="272" text-anchor="middle" font-size="15" fill="#7c2d12">Turn off the IdP</text>
+    <text x="1040" y="296" text-anchor="middle" font-size="15" fill="#7c2d12">account and every</text>
+    <text x="1040" y="320" text-anchor="middle" font-size="15" fill="#7c2d12">connected app locks.</text>
+  </g>
+
+  <text x="48" y="500" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#334155">Each app still creates its own short session after SSO.</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">How SSO is used</title>
+  <desc id="desc">SSO is used when an employee opens company apps after one identity provider login.</desc>
+  <rect width="1200" height="500" fill="#ffffff"/>
+  <text x="48" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">How SSO is used</text>
+  <text x="48" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">Where: company login page, then every connected work app.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="40" y="130" width="200" height="220" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="140" y="200" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Priya opens</text>
+    <text x="140" y="230" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">the HR app</text>
+    <text x="140" y="270" text-anchor="middle" font-size="14" fill="#475569">No local password</text>
+
+    <path d="M250 240 h36" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M278 233 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="290" y="130" width="250" height="220" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="415" y="200" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">Company IdP</text>
+    <text x="415" y="232" text-anchor="middle" font-size="15" fill="#1d4ed8">Password + MFA once</text>
+    <text x="415" y="270" text-anchor="middle" font-size="14" fill="#1e40af">Creates an IdP session</text>
+
+    <path d="M550 240 h36" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M578 233 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="590" y="130" width="250" height="220" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="715" y="200" text-anchor="middle" font-size="18" font-weight="700" fill="#14532d">HR app opens</text>
+    <text x="715" y="232" text-anchor="middle" font-size="15" fill="#166534">Trusts the IdP proof</text>
+    <text x="715" y="270" text-anchor="middle" font-size="14" fill="#15803d">Starts its own session</text>
+
+    <path d="M850 240 h36" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M878 233 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="890" y="130" width="270" height="220" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="1025" y="200" text-anchor="middle" font-size="18" font-weight="700" fill="#14532d">Later: Git and payroll</text>
+    <text x="1025" y="232" text-anchor="middle" font-size="15" fill="#166534">Same IdP session</text>
+    <text x="1025" y="270" text-anchor="middle" font-size="14" fill="#15803d">No second password</text>
+
+    <text x="48" y="420" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#334155">Used by employees all day. IT uses the same IdP account to turn access off for every app at once.</text>
+  </g>
+</svg>

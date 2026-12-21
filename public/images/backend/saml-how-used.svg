@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">How SAML is used</title>
+  <desc id="desc">SAML is used in enterprise SSO: the identity provider sends a signed assertion to the work app.</desc>
+  <rect width="1200" height="500" fill="#ffffff"/>
+  <text x="48" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">How SAML is used</text>
+  <text x="48" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">Where: enterprise apps such as Salesforce, Workday, or an internal portal.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="48" y="130" width="240" height="230" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="168" y="200" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Employee opens</text>
+    <text x="168" y="230" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">the work app</text>
+    <text x="168" y="280" text-anchor="middle" font-size="14" fill="#475569">App has no password form</text>
+
+    <path d="M300 245 h36" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M328 238 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="340" y="130" width="250" height="230" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="465" y="200" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">Company IdP</text>
+    <text x="465" y="235" text-anchor="middle" font-size="15" fill="#1d4ed8">User already logged in</text>
+    <text x="465" y="275" text-anchor="middle" font-size="14" fill="#1e40af">Signs a SAML assertion</text>
+
+    <path d="M602 245 h36" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M630 238 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="642" y="130" width="240" height="230" rx="16" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="762" y="195" text-anchor="middle" font-size="18" font-weight="700" fill="#5b21b6">Browser POST</text>
+    <text x="762" y="230" text-anchor="middle" font-size="15" fill="#6d28d9">Signed XML assertion</text>
+    <text x="762" y="270" text-anchor="middle" font-size="14" fill="#6d28d9">Name, email, groups</text>
+
+    <path d="M894 245 h36" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M922 238 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="934" y="130" width="218" height="230" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="1043" y="195" text-anchor="middle" font-size="18" font-weight="700" fill="#14532d">Work app</text>
+    <text x="1043" y="230" text-anchor="middle" font-size="15" fill="#166534">Verifies signature</text>
+    <text x="1043" y="270" text-anchor="middle" font-size="14" fill="#15803d">Starts a local session</text>
+
+    <text x="48" y="430" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#334155">Used by IT when a SaaS vendor supports enterprise SSO. The app trusts the signed assertion from the IdP.</text>
+  </g>
+</svg>

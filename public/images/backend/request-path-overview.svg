@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+  <title id="title">Request path study order</title>
+  <desc id="desc">One request moves through routing, parsing, validation, middleware, the handler, errors, and rate limits.</desc>
+  <rect width="1200" height="460" fill="#ffffff"/>
+  <text x="48" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">One request, six study stops</text>
+  <text x="48" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">Learn these in order. At runtime, rate limits and auth often run even earlier.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="36" y="130" width="175" height="150" rx="14" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="123" y="185" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">1. Routing</text>
+    <text x="123" y="220" text-anchor="middle" font-size="13" fill="#1d4ed8">Match method</text>
+    <text x="123" y="244" text-anchor="middle" font-size="13" fill="#1d4ed8">and path</text>
+
+    <rect x="228" y="130" width="175" height="150" rx="14" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="315" y="185" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">2. Parse</text>
+    <text x="315" y="220" text-anchor="middle" font-size="13" fill="#166534">JSON in</text>
+    <text x="315" y="244" text-anchor="middle" font-size="13" fill="#166534">JSON out</text>
+
+    <rect x="420" y="130" width="175" height="150" rx="14" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="507" y="185" text-anchor="middle" font-size="16" font-weight="700" fill="#9a3412">3. Validate</text>
+    <text x="507" y="220" text-anchor="middle" font-size="13" fill="#c2410c">Reject bad</text>
+    <text x="507" y="244" text-anchor="middle" font-size="13" fill="#c2410c">input early</text>
+
+    <rect x="612" y="130" width="175" height="150" rx="14" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="699" y="185" text-anchor="middle" font-size="16" font-weight="700" fill="#5b21b6">4. Middleware</text>
+    <text x="699" y="220" text-anchor="middle" font-size="13" fill="#6d28d9">Auth, logs,</text>
+    <text x="699" y="244" text-anchor="middle" font-size="13" fill="#6d28d9">context</text>
+
+    <rect x="804" y="130" width="175" height="150" rx="14" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="891" y="185" text-anchor="middle" font-size="16" font-weight="700" fill="#9f1239">5. Errors</text>
+    <text x="891" y="220" text-anchor="middle" font-size="13" fill="#be123c">One safe</text>
+    <text x="891" y="244" text-anchor="middle" font-size="13" fill="#be123c">error shape</text>
+
+    <rect x="996" y="130" width="168" height="150" rx="14" fill="#ecfeff" stroke="#67e8f9"/>
+    <text x="1080" y="185" text-anchor="middle" font-size="16" font-weight="700" fill="#155e75">6. Rate limit</text>
+    <text x="1080" y="220" text-anchor="middle" font-size="13" fill="#0e7490">Cap abuse</text>
+    <text x="1080" y="244" text-anchor="middle" font-size="13" fill="#0e7490">Return 429</text>
+
+    <rect x="36" y="320" width="1128" height="90" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="600" y="358" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Handler runs only after the request is matched, parsed, and allowed</text>
+    <text x="600" y="386" text-anchor="middle" font-size="14" fill="#475569">Identity is the next category: who the caller is, and what they may do.</text>
+  </g>
+</svg>

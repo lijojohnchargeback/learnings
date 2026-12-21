@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">How IAM is used</title>
+  <desc id="desc">IAM is used in the admin console to manage users and on every protected request to allow or deny access.</desc>
+  <rect width="1200" height="520" fill="#ffffff"/>
+  <text x="48" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">How IAM is used</text>
+  <text x="48" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">Two places: the admin console that manages people, and the API that checks each request.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="48" y="120" width="520" height="320" rx="18" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="308" y="165" text-anchor="middle" font-size="22" font-weight="700" fill="#5b21b6">Where: identity admin console</text>
+    <text x="308" y="210" text-anchor="middle" font-size="16" fill="#6d28d9">Create Priya’s account</text>
+    <text x="308" y="242" text-anchor="middle" font-size="16" fill="#6d28d9">Put her in the Support group</text>
+    <text x="308" y="274" text-anchor="middle" font-size="16" fill="#6d28d9">Give that group the Editor role</text>
+    <text x="308" y="306" text-anchor="middle" font-size="16" fill="#6d28d9">Require MFA for her login</text>
+    <text x="308" y="360" text-anchor="middle" font-size="16" fill="#5b21b6">On her last day, disable the account</text>
+
+    <rect x="632" y="120" width="520" height="320" rx="18" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="892" y="165" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">Where: your backend API</text>
+    <text x="892" y="210" text-anchor="middle" font-size="16" fill="#1d4ed8">Request arrives with a session or token</text>
+    <text x="892" y="242" text-anchor="middle" font-size="16" fill="#1d4ed8">IAM answers: who is this?</text>
+    <text x="892" y="274" text-anchor="middle" font-size="16" fill="#1d4ed8">IAM answers: may they do this?</text>
+    <text x="892" y="306" text-anchor="middle" font-size="16" fill="#1d4ed8">Allow the handler, or return 401 / 403</text>
+    <text x="892" y="360" text-anchor="middle" font-size="16" fill="#1e3a8a">Write an audit log of the decision</text>
+  </g>
+</svg>

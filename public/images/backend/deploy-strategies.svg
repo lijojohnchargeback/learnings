@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+  <title id="title">API deploy strategies</title>
+  <desc id="desc">Rolling, blue-green, and canary deploys move API traffic from the old version to the new version.</desc>
+  <rect width="1200" height="460" fill="#ffffff"/>
+  <text x="40" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">Three ways to ship a new API version</text>
+  <text x="40" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">During every strategy, old and new servers may run together for a while.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="36" y="110" width="360" height="280" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="216" y="150" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">Rolling</text>
+    <text x="216" y="190" text-anchor="middle" font-size="14" fill="#1d4ed8">Replace servers a few at a time</text>
+    <text x="216" y="230" text-anchor="middle" font-size="14" fill="#1e40af">v1 v1 v2</text>
+    <text x="216" y="258" text-anchor="middle" font-size="14" fill="#1e40af">then v1 v2 v2</text>
+    <text x="216" y="286" text-anchor="middle" font-size="14" fill="#1e40af">then v2 v2 v2</text>
+    <text x="216" y="340" text-anchor="middle" font-size="13" fill="#334155">Needs backward-compatible APIs</text>
+
+    <rect x="420" y="110" width="360" height="280" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="600" y="150" text-anchor="middle" font-size="18" font-weight="700" fill="#14532d">Blue / green</text>
+    <text x="600" y="190" text-anchor="middle" font-size="14" fill="#166534">Two full environments</text>
+    <text x="600" y="230" text-anchor="middle" font-size="14" fill="#15803d">Blue serves traffic</text>
+    <text x="600" y="258" text-anchor="middle" font-size="14" fill="#15803d">Green gets the new build</text>
+    <text x="600" y="286" text-anchor="middle" font-size="14" fill="#15803d">Switch the load balancer</text>
+    <text x="600" y="340" text-anchor="middle" font-size="13" fill="#334155">Fast rollback: switch back</text>
+
+    <rect x="804" y="110" width="360" height="280" rx="16" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="984" y="150" text-anchor="middle" font-size="18" font-weight="700" fill="#9a3412">Canary</text>
+    <text x="984" y="190" text-anchor="middle" font-size="14" fill="#c2410c">Send a small slice of traffic</text>
+    <text x="984" y="230" text-anchor="middle" font-size="14" fill="#9a3412">95% old API</text>
+    <text x="984" y="258" text-anchor="middle" font-size="14" fill="#9a3412">5% new API</text>
+    <text x="984" y="286" text-anchor="middle" font-size="14" fill="#9a3412">Watch errors, then grow</text>
+    <text x="984" y="340" text-anchor="middle" font-size="13" fill="#334155">Stop if the canary is worse</text>
+  </g>
+</svg>

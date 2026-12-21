@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">MFA three factors</title>
+  <desc id="desc">Multi-factor authentication uses something you know, have, and are.</desc>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="48" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700" fill="#0f172a">Multi-Factor Authentication</text>
+  <text x="48" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#64748b">A password alone is one factor. MFA asks for a second independent proof.</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="48" y="130" width="350" height="250" rx="20" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="223" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Something you know</text>
+    <rect x="118" y="205" width="210" height="36" rx="8" fill="#fff" stroke="#93c5fd"/>
+    <text x="223" y="229" text-anchor="middle" font-size="15" fill="#64748b">••••••••</text>
+    <text x="223" y="275" text-anchor="middle" font-size="16" fill="#1e40af">Password or PIN</text>
+    <text x="223" y="305" text-anchor="middle" font-size="15" fill="#334155">Easy to phish or reuse</text>
+    <text x="223" y="345" text-anchor="middle" font-size="15" fill="#1d4ed8">Factor 1</text>
+
+    <rect x="425" y="130" width="350" height="250" rx="20" fill="#f0fdfa" stroke="#5eead4"/>
+    <text x="600" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#115e59">Something you have</text>
+    <rect x="545" y="200" width="40" height="64" rx="8" fill="none" stroke="#0d9488" stroke-width="3"/>
+    <rect x="610" y="214" width="54" height="36" rx="8" fill="none" stroke="#0d9488" stroke-width="3"/>
+    <text x="600" y="295" text-anchor="middle" font-size="16" fill="#0f766e">Phone app or hardware key</text>
+    <text x="600" y="325" text-anchor="middle" font-size="15" fill="#334155">TOTP, push, passkey</text>
+    <text x="600" y="355" text-anchor="middle" font-size="15" fill="#0d9488">Factor 2</text>
+
+    <rect x="802" y="130" width="350" height="250" rx="20" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="977" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#5b21b6">Something you are</text>
+    <circle cx="977" cy="230" r="28" fill="none" stroke="#7c3aed" stroke-width="3"/>
+    <path d="M960 230 h34 M977 214 v32" stroke="#7c3aed" stroke-width="3"/>
+    <text x="977" y="295" text-anchor="middle" font-size="16" fill="#6d28d9">Fingerprint or face</text>
+    <text x="977" y="325" text-anchor="middle" font-size="15" fill="#334155">Biometric unlock</text>
+    <text x="977" y="355" text-anchor="middle" font-size="15" fill="#7c3aed">Also a second factor</text>
+  </g>
+
+  <rect x="48" y="410" width="1104" height="110" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="72" y="452" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Login path</text>
+  <text x="72" y="486" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#334155">Password  →  second factor  →  identity proved  →  API still checks roles, scopes, and ownership.</text>
+</svg>

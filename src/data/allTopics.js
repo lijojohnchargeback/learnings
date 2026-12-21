@@ -471,12 +471,12 @@ export const allTopicsData = {
             {
                 id: 'backend-system',
                 name: 'Backend Systems',
-                description: 'HTTP, REST APIs, auth, caching, middleware, and backend architecture',
+                description: 'For API developers: how a website works, then the endpoint, identity, data, networking, scale, DevOps, and operations',
                 difficulty: 'intermediate',
                 htmlFile: '/html/Backend/backend-system.html',
                 icon: '⚙️',
-                tags: ['backend', 'http', 'rest', 'api', 'architecture'],
-                estimatedTime: '15 hours'
+                tags: ['backend', 'api', 'rest', 'graphql', 'grpc', 'events', 'webhooks', 'networking', 'dns', 'scale', 'devops', 'cicd', 'iam', 'jwt'],
+                estimatedTime: '16 hours'
             },
             {
                 id: 'system-design',

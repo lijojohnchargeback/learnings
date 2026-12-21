@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">API key versus bearer token</title>
+  <desc id="desc">An API key is a long-lived secret. A bearer token is a credential sent in the Authorization header.</desc>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="48" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700" fill="#0f172a">API Key vs Bearer Token</text>
+  <text x="48" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#64748b">An API key is the secret itself. A bearer token is how a token travels on the request.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="48" y="130" width="520" height="340" rx="20" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="308" y="180" text-anchor="middle" font-size="26" font-weight="700" fill="#92400e">API Key</text>
+    <rect x="88" y="210" width="440" height="48" rx="10" fill="#fff" stroke="#fcd34d"/>
+    <text x="308" y="240" text-anchor="middle" font-size="16" fill="#78350f">X-API-Key: sk_live_...</text>
+    <text x="308" y="290" text-anchor="middle" font-size="16" fill="#78350f">Identifies a service or partner</text>
+    <text x="308" y="322" text-anchor="middle" font-size="16" fill="#78350f">Usually long-lived</text>
+    <text x="308" y="354" text-anchor="middle" font-size="16" fill="#78350f">Rotate, scope, and never put in a URL</text>
+    <text x="308" y="410" text-anchor="middle" font-size="15" fill="#92400e">Good for server-to-server jobs</text>
+
+    <rect x="632" y="130" width="520" height="340" rx="20" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="892" y="180" text-anchor="middle" font-size="26" font-weight="700" fill="#9f1239">Bearer Token</text>
+    <rect x="672" y="210" width="440" height="48" rx="10" fill="#fff" stroke="#fda4af"/>
+    <text x="892" y="240" text-anchor="middle" font-size="16" fill="#9f1239">Authorization: Bearer &lt;token&gt;</text>
+    <text x="892" y="290" text-anchor="middle" font-size="16" fill="#9f1239">Whoever holds the token can call</text>
+    <text x="892" y="322" text-anchor="middle" font-size="16" fill="#9f1239">The token may be a JWT or opaque</text>
+    <text x="892" y="354" text-anchor="middle" font-size="16" fill="#9f1239">Keep it short-lived and HTTPS-only</text>
+    <text x="892" y="410" text-anchor="middle" font-size="15" fill="#be123c">Good for user and app API calls</text>
+  </g>
+</svg>

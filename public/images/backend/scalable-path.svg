@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">How scalability is used</title>
+  <desc id="desc">Traffic grows, a load balancer spreads requests across more app servers, and a cache reduces database load.</desc>
+  <rect width="1200" height="500" fill="#ffffff"/>
+  <text x="48" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">How scalability is used</text>
+  <text x="48" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">Where: load balancer, stateless app servers, cache, and database.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="40" y="140" width="200" height="220" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="140" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">More users</text>
+    <text x="140" y="260" text-anchor="middle" font-size="15" fill="#334155">Traffic rises</text>
+    <text x="140" y="290" text-anchor="middle" font-size="14" fill="#475569">One server saturates</text>
+
+    <path d="M252 250 h32" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M276 243 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="292" y="140" width="220" height="220" rx="16" fill="#ecfeff" stroke="#67e8f9"/>
+    <text x="402" y="210" text-anchor="middle" font-size="18" font-weight="700" fill="#155e75">Load balancer</text>
+    <text x="402" y="250" text-anchor="middle" font-size="15" fill="#0e7490">Spreads requests</text>
+    <text x="402" y="285" text-anchor="middle" font-size="14" fill="#155e75">Adds healthy servers</text>
+
+    <path d="M524 250 h32" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M548 243 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="564" y="140" width="250" height="220" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="689" y="200" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">App servers</text>
+    <text x="689" y="240" text-anchor="middle" font-size="15" fill="#1d4ed8">Server 1, 2, 3...</text>
+    <text x="689" y="275" text-anchor="middle" font-size="14" fill="#1e40af">No user session on disk</text>
+
+    <path d="M826 250 h32" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M850 243 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="866" y="140" width="290" height="220" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="1011" y="200" text-anchor="middle" font-size="18" font-weight="700" fill="#14532d">Cache, then database</text>
+    <text x="1011" y="240" text-anchor="middle" font-size="15" fill="#166534">Hot reads hit cache</text>
+    <text x="1011" y="275" text-anchor="middle" font-size="14" fill="#15803d">Writes still go to the DB</text>
+
+    <text x="48" y="420" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#334155">Scale out by adding machines. Keep app servers stateless so any server can handle the next request.</text>
+  </g>
+</svg>

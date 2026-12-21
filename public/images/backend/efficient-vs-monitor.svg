@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+  <title id="title">Efficient work and monitoring</title>
+  <desc id="desc">Efficient means the request uses less time and resources. Monitorable means you can see latency, errors, and health.</desc>
+  <rect width="1200" height="460" fill="#ffffff"/>
+  <text x="48" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">Efficient and monitorable</text>
+  <text x="48" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">One quality makes the work cheaper. The other tells you when the work got worse.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="48" y="120" width="530" height="270" rx="18" fill="#f0fdfa" stroke="#5eead4"/>
+    <text x="313" y="170" text-anchor="middle" font-size="22" font-weight="700" fill="#115e59">Efficient</text>
+    <text x="313" y="215" text-anchor="middle" font-size="16" fill="#0f766e">Index the ticket query</text>
+    <text x="313" y="248" text-anchor="middle" font-size="16" fill="#0f766e">Return 20 rows per page</text>
+    <text x="313" y="281" text-anchor="middle" font-size="16" fill="#0f766e">Reuse DB connections</text>
+    <text x="313" y="330" text-anchor="middle" font-size="15" fill="#115e59">Goal: lower latency and cost</text>
+
+    <rect x="622" y="120" width="530" height="270" rx="18" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="887" y="170" text-anchor="middle" font-size="22" font-weight="700" fill="#14532d">Monitorable</text>
+    <text x="887" y="215" text-anchor="middle" font-size="16" fill="#166534">Measure p95 latency</text>
+    <text x="887" y="248" text-anchor="middle" font-size="16" fill="#166534">Alert when error rate rises</text>
+    <text x="887" y="281" text-anchor="middle" font-size="16" fill="#166534">Health check every instance</text>
+    <text x="887" y="330" text-anchor="middle" font-size="15" fill="#14532d">Goal: see the problem quickly</text>
+  </g>
+</svg>

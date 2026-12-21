@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">Central error handling</title>
+  <desc id="desc">A failure is classified, logged with a request id, and returned as one safe JSON error shape.</desc>
+  <rect width="1200" height="400" fill="#ffffff"/>
+  <text x="40" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">One path for every failure</text>
+  <text x="40" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">The client gets a safe message. The logs keep the request id and the real cause.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="36" y="120" width="230" height="200" rx="16" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="151" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#9f1239">Failure</text>
+    <text x="151" y="215" text-anchor="middle" font-size="14" fill="#be123c">Missing ticket</text>
+    <text x="151" y="245" text-anchor="middle" font-size="14" fill="#9f1239">or database down</text>
+
+    <path d="M280 220 h40" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M310 212 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="336" y="120" width="230" height="200" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="451" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">Classify</text>
+    <text x="451" y="215" text-anchor="middle" font-size="14" fill="#1d4ed8">404 not found</text>
+    <text x="451" y="245" text-anchor="middle" font-size="14" fill="#1e40af">500 unexpected</text>
+
+    <path d="M580 220 h40" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M610 212 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="636" y="120" width="230" height="200" rx="16" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="751" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#9a3412">Log</text>
+    <text x="751" y="215" text-anchor="middle" font-size="14" fill="#c2410c">request id</text>
+    <text x="751" y="245" text-anchor="middle" font-size="14" fill="#9a3412">real cause</text>
+
+    <path d="M880 220 h40" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M910 212 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="936" y="120" width="228" height="200" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="1050" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#14532d">Safe JSON</text>
+    <text x="1050" y="215" text-anchor="middle" font-size="14" fill="#166534">code and message</text>
+    <text x="1050" y="245" text-anchor="middle" font-size="14" fill="#15803d">no stack trace</text>
+  </g>
+</svg>

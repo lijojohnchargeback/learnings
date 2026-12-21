@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Security and compliance layers</title>
+  <desc id="desc">A request passes TLS, authentication, authorization, and validation, while stored data stays encrypted and auditable.</desc>
+  <rect width="1200" height="520" fill="#ffffff"/>
+  <text x="48" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">Secure and compliant layers</text>
+  <text x="48" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">Where: every hop from the browser to the database, and every record you keep.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="40" y="130" width="210" height="230" rx="16" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="145" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#9a3412">1. In transit</text>
+    <text x="145" y="235" text-anchor="middle" font-size="15" fill="#c2410c">HTTPS / TLS</text>
+    <text x="145" y="270" text-anchor="middle" font-size="14" fill="#9a3412">Traffic stays private</text>
+
+    <path d="M262 245 h28" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M282 238 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="298" y="130" width="210" height="230" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="403" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">2. Who is this?</text>
+    <text x="403" y="235" text-anchor="middle" font-size="15" fill="#1d4ed8">Authentication</text>
+    <text x="403" y="270" text-anchor="middle" font-size="14" fill="#1e40af">Session, token, MFA</text>
+
+    <path d="M520 245 h28" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M540 238 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="556" y="130" width="210" height="230" rx="16" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="661" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#5b21b6">3. May they?</text>
+    <text x="661" y="235" text-anchor="middle" font-size="15" fill="#6d28d9">Authorization</text>
+    <text x="661" y="270" text-anchor="middle" font-size="14" fill="#6d28d9">Role and ownership</text>
+
+    <path d="M778 245 h28" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M798 238 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="814" y="130" width="346" height="230" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="987" y="185" text-anchor="middle" font-size="18" font-weight="700" fill="#14532d">4. Store and prove</text>
+    <text x="987" y="230" text-anchor="middle" font-size="15" fill="#166534">Encrypt sensitive fields</text>
+    <text x="987" y="262" text-anchor="middle" font-size="15" fill="#166534">Validate every input</text>
+    <text x="987" y="294" text-anchor="middle" font-size="14" fill="#15803d">Audit who changed what</text>
+
+    <text x="48" y="420" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#334155">Security stops the wrong person. Compliance proves you handled personal data under the rules you promised.</text>
+    <text x="48" y="452" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#334155">Keep secrets in a vault, retain data only as long as needed, and delete it when the user asks.</text>
+  </g>
+</svg>

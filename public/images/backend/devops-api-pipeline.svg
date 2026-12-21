@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">How an API change reaches production</title>
+  <desc id="desc">A code change moves through tests, a built artifact, staging, production, and monitoring.</desc>
+  <rect width="1200" height="420" fill="#ffffff"/>
+  <text x="40" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">DevOps path for one API change</text>
+  <text x="40" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">The endpoint is not live when the code is written. It is live when production is healthy.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="28" y="130" width="170" height="170" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="113" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">1. Change</text>
+    <text x="113" y="224" text-anchor="middle" font-size="13" fill="#334155">API code</text>
+    <text x="113" y="248" text-anchor="middle" font-size="13" fill="#475569">and tests</text>
+
+    <rect x="222" y="130" width="170" height="170" rx="14" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="307" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">2. CI</text>
+    <text x="307" y="224" text-anchor="middle" font-size="13" fill="#1d4ed8">Lint and tests</text>
+    <text x="307" y="248" text-anchor="middle" font-size="13" fill="#1e40af">Build the artifact</text>
+
+    <rect x="416" y="130" width="170" height="170" rx="14" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="501" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#9a3412">3. Staging</text>
+    <text x="501" y="224" text-anchor="middle" font-size="13" fill="#c2410c">Same build</text>
+    <text x="501" y="248" text-anchor="middle" font-size="13" fill="#9a3412">Safe data</text>
+
+    <rect x="610" y="130" width="170" height="170" rx="14" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="695" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">4. Production</text>
+    <text x="695" y="224" text-anchor="middle" font-size="13" fill="#166534">Rolling deploy</text>
+    <text x="695" y="248" text-anchor="middle" font-size="13" fill="#15803d">Health checks</text>
+
+    <rect x="804" y="130" width="170" height="170" rx="14" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="889" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#5b21b6">5. Watch</text>
+    <text x="889" y="224" text-anchor="middle" font-size="13" fill="#6d28d9">Errors, latency</text>
+    <text x="889" y="248" text-anchor="middle" font-size="13" fill="#5b21b6">Request ids</text>
+
+    <rect x="998" y="130" width="174" height="170" rx="14" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="1085" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#9f1239">6. Roll back</text>
+    <text x="1085" y="224" text-anchor="middle" font-size="13" fill="#be123c">Previous build</text>
+    <text x="1085" y="248" text-anchor="middle" font-size="13" fill="#9f1239">if users are hurt</text>
+
+    <text x="40" y="350" font-size="16" fill="#334155">Promote the same build. Do not rebuild by hand on the production server.</text>
+  </g>
+</svg>

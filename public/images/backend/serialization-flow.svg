@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">Deserialize request and serialize response</title>
+  <desc id="desc">JSON on the wire becomes an object for the handler, then the result is serialized back to JSON.</desc>
+  <rect width="1200" height="400" fill="#ffffff"/>
+  <text x="40" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">JSON in, object inside, JSON out</text>
+  <text x="40" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">Deserialization reads the request. Serialization writes the response the client can parse.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="36" y="120" width="250" height="200" rx="16" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="161" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#9a3412">Wire JSON</text>
+    <text x="161" y="215" text-anchor="middle" font-size="14" fill="#c2410c">{"title":"Printer"}</text>
+    <text x="161" y="245" text-anchor="middle" font-size="14" fill="#9a3412">Content-Type set</text>
+
+    <path d="M300 220 h40" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M330 212 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="356" y="120" width="230" height="200" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="471" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">Deserialize</text>
+    <text x="471" y="215" text-anchor="middle" font-size="14" fill="#1d4ed8">JSON to object</text>
+    <text x="471" y="245" text-anchor="middle" font-size="14" fill="#1e40af">Bad JSON returns 400</text>
+
+    <path d="M600 220 h40" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M630 212 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="656" y="120" width="230" height="200" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="771" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#14532d">Handler</text>
+    <text x="771" y="215" text-anchor="middle" font-size="14" fill="#166534">Create ticket 42</text>
+    <text x="771" y="245" text-anchor="middle" font-size="14" fill="#15803d">Object in memory</text>
+
+    <path d="M900 220 h40" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M930 212 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="956" y="120" width="208" height="200" rx="16" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="1060" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#5b21b6">Serialize</text>
+    <text x="1060" y="215" text-anchor="middle" font-size="14" fill="#6d28d9">Object to JSON</text>
+    <text x="1060" y="245" text-anchor="middle" font-size="14" fill="#5b21b6">201 response</text>
+  </g>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+  <title id="title">API authentication methods</title>
+  <desc id="desc">Seven API authentication methods: API key, JWT, OAuth, bearer token, SSO, OpenID Connect, and session authentication.</desc>
+  <rect width="1200" height="640" fill="#ffffff"/>
+  <text x="48" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700" fill="#0f172a">API Authentication Methods</text>
+  <text x="48" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#64748b">Seven names, seven different jobs. Pick the method that matches the caller.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="40" y="120" width="270" height="200" rx="18" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="64" y="175" font-size="28" font-weight="700" fill="#92400e">API Key</text>
+    <text x="64" y="210" font-size="16" fill="#78350f">A shared secret for a</text>
+    <text x="64" y="234" font-size="16" fill="#78350f">service or partner.</text>
+    <text x="64" y="280" font-size="15" fill="#b45309">Best for machine callers</text>
+
+    <rect x="330" y="120" width="270" height="200" rx="18" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="354" y="175" font-size="28" font-weight="700" fill="#5b21b6">JWT</text>
+    <text x="354" y="210" font-size="16" fill="#6d28d9">A signed token format</text>
+    <text x="354" y="234" font-size="16" fill="#6d28d9">the API can verify.</text>
+    <text x="354" y="280" font-size="15" fill="#7c3aed">Carries claims and expiry</text>
+
+    <rect x="620" y="120" width="270" height="200" rx="18" fill="#ecfeff" stroke="#67e8f9"/>
+    <text x="644" y="175" font-size="28" font-weight="700" fill="#155e75">OAuth</text>
+    <text x="644" y="210" font-size="16" fill="#0e7490">Delegated access so an</text>
+    <text x="644" y="234" font-size="16" fill="#0e7490">app can act for a user.</text>
+    <text x="644" y="280" font-size="15" fill="#0891b2">Issues access tokens</text>
+
+    <rect x="910" y="120" width="250" height="200" rx="18" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="934" y="175" font-size="26" font-weight="700" fill="#9f1239">Bearer Token</text>
+    <text x="934" y="210" font-size="16" fill="#be123c">The HTTP way to send</text>
+    <text x="934" y="234" font-size="16" fill="#be123c">a token on each call.</text>
+    <text x="934" y="280" font-size="15" fill="#e11d48">Authorization: Bearer</text>
+
+    <rect x="40" y="350" width="360" height="200" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="64" y="405" font-size="28" font-weight="700" fill="#0f172a">Single Sign-On</text>
+    <text x="64" y="440" font-size="16" fill="#475569">One login unlocks many apps.</text>
+    <text x="64" y="490" font-size="15" fill="#334155">The IdP proves the user once.</text>
+
+    <rect x="420" y="350" width="360" height="200" rx="18" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="444" y="405" font-size="28" font-weight="700" fill="#14532d">OpenID Connect</text>
+    <text x="444" y="440" font-size="16" fill="#166534">Login identity on top of OAuth.</text>
+    <text x="444" y="490" font-size="15" fill="#15803d">Adds an ID token for the user.</text>
+
+    <rect x="800" y="350" width="360" height="200" rx="18" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="824" y="405" font-size="26" font-weight="700" fill="#9a3412">Session Authentication</text>
+    <text x="824" y="440" font-size="16" fill="#9a3412">Server stores the session.</text>
+    <text x="824" y="490" font-size="15" fill="#c2410c">Browser sends a session cookie.</text>
+  </g>
+</svg>

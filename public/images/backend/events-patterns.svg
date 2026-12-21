@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+  <title id="title">Queue, pub/sub, and event log</title>
+  <desc id="desc">A queue gives each job to one worker. Pub/sub copies the event to every subscriber. A log lets consumers replay in order.</desc>
+  <rect width="1200" height="430" fill="#ffffff"/>
+  <text x="40" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">Three ways an event is delivered</text>
+  <text x="40" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">Pick the pattern from who must receive the event, and whether you need replay.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="36" y="115" width="360" height="250" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="216" y="160" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Queue</text>
+    <text x="216" y="205" text-anchor="middle" font-size="15" fill="#1d4ed8">One worker takes the job</text>
+    <text x="216" y="240" text-anchor="middle" font-size="14" fill="#1e40af">Send one email</text>
+    <text x="216" y="270" text-anchor="middle" font-size="14" fill="#1e40af">Resize one image</text>
+    <text x="216" y="315" text-anchor="middle" font-size="13" fill="#334155">Retry stays with that job</text>
+
+    <rect x="420" y="115" width="360" height="250" rx="16" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="600" y="160" text-anchor="middle" font-size="20" font-weight="700" fill="#5b21b6">Pub/sub</text>
+    <text x="600" y="205" text-anchor="middle" font-size="15" fill="#6d28d9">Every subscriber gets a copy</text>
+    <text x="600" y="240" text-anchor="middle" font-size="14" fill="#5b21b6">Email, search, and audit</text>
+    <text x="600" y="270" text-anchor="middle" font-size="14" fill="#5b21b6">all react to ticket.created</text>
+    <text x="600" y="315" text-anchor="middle" font-size="13" fill="#334155">A slow subscriber should not block others</text>
+
+    <rect x="804" y="115" width="360" height="250" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="984" y="160" text-anchor="middle" font-size="20" font-weight="700" fill="#14532d">Event log</text>
+    <text x="984" y="205" text-anchor="middle" font-size="15" fill="#166534">Consumers keep an offset</text>
+    <text x="984" y="240" text-anchor="middle" font-size="14" fill="#15803d">Read in order</text>
+    <text x="984" y="270" text-anchor="middle" font-size="14" fill="#15803d">Replay after a bug fix</text>
+    <text x="984" y="315" text-anchor="middle" font-size="13" fill="#334155">Useful for many independent readers</text>
+  </g>
+</svg>

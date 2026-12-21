@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">Session authentication versus JWT</title>
+  <desc id="desc">Sessions keep state on the server. JWTs carry signed claims the API can verify.</desc>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="48" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700" fill="#0f172a">Session Authentication vs JWT</text>
+  <text x="48" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#64748b">One keeps login state on the server. The other carries signed proof on every request.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="48" y="130" width="520" height="350" rx="20" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="308" y="180" text-anchor="middle" font-size="24" font-weight="700" fill="#9a3412">Session Authentication</text>
+    <text x="308" y="230" text-anchor="middle" font-size="16" fill="#9a3412">1. User logs in</text>
+    <text x="308" y="262" text-anchor="middle" font-size="16" fill="#9a3412">2. Server stores session data</text>
+    <text x="308" y="294" text-anchor="middle" font-size="16" fill="#9a3412">3. Browser gets a session cookie</text>
+    <text x="308" y="326" text-anchor="middle" font-size="16" fill="#9a3412">4. Later requests send the cookie</text>
+    <text x="308" y="370" text-anchor="middle" font-size="16" fill="#c2410c">Stateful. Easy to revoke.</text>
+    <text x="308" y="410" text-anchor="middle" font-size="15" fill="#9a3412">Best for same-site web apps</text>
+
+    <rect x="632" y="130" width="520" height="350" rx="20" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="892" y="180" text-anchor="middle" font-size="24" font-weight="700" fill="#14532d">JWT</text>
+    <text x="892" y="230" text-anchor="middle" font-size="16" fill="#166534">1. User or client authenticates</text>
+    <text x="892" y="262" text-anchor="middle" font-size="16" fill="#166534">2. Server issues a signed token</text>
+    <text x="892" y="294" text-anchor="middle" font-size="16" fill="#166534">3. Client sends Bearer token</text>
+    <text x="892" y="326" text-anchor="middle" font-size="16" fill="#166534">4. API verifies signature and exp</text>
+    <text x="892" y="370" text-anchor="middle" font-size="16" fill="#15803d">Stateless. Plan revocation.</text>
+    <text x="892" y="410" text-anchor="middle" font-size="15" fill="#166534">Best for APIs, mobile, services</text>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">How SCIM is used</title>
+  <desc id="desc">SCIM is used between the identity provider and apps to create, update, and disable user accounts.</desc>
+  <rect width="1200" height="500" fill="#ffffff"/>
+  <text x="48" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">How SCIM is used</text>
+  <text x="48" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">Where: between HR / the identity provider and each app. This happens before login.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="48" y="130" width="250" height="240" rx="16" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="173" y="200" text-anchor="middle" font-size="18" font-weight="700" fill="#92400e">HR marks Priya hired</text>
+    <text x="173" y="240" text-anchor="middle" font-size="15" fill="#b45309">Name, email, team</text>
+    <text x="173" y="280" text-anchor="middle" font-size="14" fill="#78350f">No app login yet</text>
+
+    <path d="M310 250 h32" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M334 243 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="346" y="130" width="240" height="240" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="466" y="200" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">Identity provider</text>
+    <text x="466" y="240" text-anchor="middle" font-size="15" fill="#1d4ed8">Creates IdP user</text>
+    <text x="466" y="280" text-anchor="middle" font-size="14" fill="#1e40af">Pushes SCIM events</text>
+
+    <path d="M598 250 h32" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M622 243 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="634" y="130" width="250" height="240" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="759" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#14532d">Your app /Users API</text>
+    <text x="759" y="230" text-anchor="middle" font-size="15" fill="#166534">POST creates account</text>
+    <text x="759" y="262" text-anchor="middle" font-size="15" fill="#166534">PATCH updates team</text>
+    <text x="759" y="294" text-anchor="middle" font-size="15" fill="#166534">active:false on leave</text>
+
+    <rect x="908" y="130" width="244" height="240" rx="16" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="1030" y="200" text-anchor="middle" font-size="18" font-weight="700" fill="#9f1239">Last day</text>
+    <text x="1030" y="240" text-anchor="middle" font-size="15" fill="#be123c">SCIM disables the user</text>
+    <text x="1030" y="280" text-anchor="middle" font-size="14" fill="#9f1239">App account cannot linger</text>
+
+    <text x="48" y="430" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#334155">Used by IT so hire and leave events create and remove accounts without CSV uploads.</text>
+  </g>
+</svg>

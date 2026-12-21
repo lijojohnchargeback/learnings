@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">Validation before the handler</title>
+  <desc id="desc">The API transforms input, validates it, and either returns 400 or continues to the handler.</desc>
+  <rect width="1200" height="400" fill="#ffffff"/>
+  <text x="40" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">Validate before business logic</text>
+  <text x="40" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">Trim and convert first. Reject bad input with 400. The database should not see it.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="36" y="120" width="230" height="200" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="151" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Raw input</text>
+    <text x="151" y="215" text-anchor="middle" font-size="14" fill="#334155">title: "  "</text>
+    <text x="151" y="245" text-anchor="middle" font-size="14" fill="#475569">priority: urgent</text>
+
+    <path d="M280 220 h40" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M310 212 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="336" y="120" width="230" height="200" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="451" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">Transform</text>
+    <text x="451" y="215" text-anchor="middle" font-size="14" fill="#1d4ed8">Trim title</text>
+    <text x="451" y="245" text-anchor="middle" font-size="14" fill="#1e40af">Normalize fields</text>
+
+    <path d="M580 220 h40" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M610 212 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="636" y="120" width="230" height="200" rx="16" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="751" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#5b21b6">Validate</text>
+    <text x="751" y="215" text-anchor="middle" font-size="14" fill="#6d28d9">Required title</text>
+    <text x="751" y="245" text-anchor="middle" font-size="14" fill="#5b21b6">Allowed priority</text>
+
+    <path d="M880 220 h36" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M906 212 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="932" y="110" width="232" height="100" rx="14" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="1048" y="152" text-anchor="middle" font-size="16" font-weight="700" fill="#9f1239">400 Bad Request</text>
+    <text x="1048" y="180" text-anchor="middle" font-size="13" fill="#be123c">Name the failed field</text>
+
+    <rect x="932" y="230" width="232" height="100" rx="14" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="1048" y="272" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">Handler runs</text>
+    <text x="1048" y="300" text-anchor="middle" font-size="13" fill="#166534">Only if input is valid</text>
+  </g>
+</svg>

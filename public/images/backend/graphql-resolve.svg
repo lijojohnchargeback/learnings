@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">GraphQL resolvers and field auth</title>
+  <desc id="desc">A GraphQL query is validated, then each field is resolved and authorized before the response is built.</desc>
+  <rect width="1200" height="420" fill="#ffffff"/>
+  <text x="40" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">Each GraphQL field is resolved on its own</text>
+  <text x="40" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">The schema allows the field. Auth still decides whether this caller may read it.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="36" y="120" width="200" height="210" rx="16" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="136" y="175" text-anchor="middle" font-size="17" font-weight="700" fill="#5b21b6">Query</text>
+    <text x="136" y="215" text-anchor="middle" font-size="14" fill="#6d28d9">ticket 42</text>
+    <text x="136" y="245" text-anchor="middle" font-size="14" fill="#5b21b6">assignee</text>
+    <text x="136" y="275" text-anchor="middle" font-size="14" fill="#5b21b6">notes</text>
+
+    <path d="M250 225 h40" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M280 217 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="306" y="120" width="200" height="210" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="406" y="175" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">Validate</text>
+    <text x="406" y="215" text-anchor="middle" font-size="14" fill="#1d4ed8">Fields exist</text>
+    <text x="406" y="245" text-anchor="middle" font-size="14" fill="#1e40af">Depth is limited</text>
+    <text x="406" y="275" text-anchor="middle" font-size="14" fill="#1e40af">Cost is limited</text>
+
+    <path d="M520 225 h40" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M550 217 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="576" y="110" width="280" height="90" rx="14" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="716" y="148" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">Resolve ticket</text>
+    <text x="716" y="176" text-anchor="middle" font-size="13" fill="#166534">Load title and status</text>
+
+    <rect x="576" y="220" width="280" height="90" rx="14" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="716" y="258" text-anchor="middle" font-size="16" font-weight="700" fill="#9a3412">Resolve assignee</text>
+    <text x="716" y="286" text-anchor="middle" font-size="13" fill="#c2410c">Batch user lookups</text>
+
+    <rect x="890" y="120" width="274" height="210" rx="16" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="1027" y="175" text-anchor="middle" font-size="17" font-weight="700" fill="#9f1239">Authorize notes</text>
+    <text x="1027" y="215" text-anchor="middle" font-size="14" fill="#be123c">Agent may read</text>
+    <text x="1027" y="245" text-anchor="middle" font-size="14" fill="#9f1239">Viewer is denied</text>
+    <text x="1027" y="280" text-anchor="middle" font-size="13" fill="#334155">Other fields can still return</text>
+  </g>
+</svg>

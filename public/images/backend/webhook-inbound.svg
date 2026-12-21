@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">Inbound webhook verification</title>
+  <desc id="desc">The receiver verifies the signature, ignores duplicate event ids, returns success quickly, and does the work later.</desc>
+  <rect width="1200" height="400" fill="#ffffff"/>
+  <text x="40" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">When you receive a webhook</text>
+  <text x="40" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">Trust the signature, not the URL. Acknowledge quickly, then do the slow work.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="36" y="120" width="210" height="200" rx="16" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="141" y="175" text-anchor="middle" font-size="17" font-weight="700" fill="#9a3412">1. POST arrives</text>
+    <text x="141" y="215" text-anchor="middle" font-size="14" fill="#c2410c">Raw body</text>
+    <text x="141" y="245" text-anchor="middle" font-size="14" fill="#9a3412">Signature header</text>
+
+    <path d="M260 220 h36" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M286 212 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="312" y="120" width="210" height="200" rx="16" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="417" y="175" text-anchor="middle" font-size="17" font-weight="700" fill="#9f1239">2. Verify</text>
+    <text x="417" y="215" text-anchor="middle" font-size="14" fill="#be123c">Check signature</text>
+    <text x="417" y="245" text-anchor="middle" font-size="14" fill="#9f1239">Reject old timestamp</text>
+
+    <path d="M536 220 h36" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M562 212 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="588" y="120" width="210" height="200" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="693" y="175" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">3. Dedupe</text>
+    <text x="693" y="215" text-anchor="middle" font-size="14" fill="#1d4ed8">Store event id</text>
+    <text x="693" y="245" text-anchor="middle" font-size="14" fill="#1e40af">Ignore a repeat</text>
+
+    <path d="M812 220 h36" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M838 212 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="864" y="120" width="300" height="200" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="1014" y="175" text-anchor="middle" font-size="17" font-weight="700" fill="#14532d">4. Ack, then work</text>
+    <text x="1014" y="215" text-anchor="middle" font-size="14" fill="#166534">Return 2xx quickly</text>
+    <text x="1014" y="245" text-anchor="middle" font-size="14" fill="#15803d">Queue the business update</text>
+  </g>
+</svg>

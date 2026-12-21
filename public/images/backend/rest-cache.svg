@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">REST cache check with ETag</title>
+  <desc id="desc">A client sends If-None-Match. The API returns 304 when the ticket is unchanged, or 200 with a new body.</desc>
+  <rect width="1200" height="400" fill="#ffffff"/>
+  <text x="40" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">A cached GET can skip the body</text>
+  <text x="40" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">The client sends the last ETag. The API answers 304 when ticket 42 has not changed.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="36" y="120" width="250" height="200" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="161" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Client</text>
+    <text x="161" y="215" text-anchor="middle" font-size="14" fill="#334155">GET /v1/tickets/42</text>
+    <text x="161" y="245" text-anchor="middle" font-size="14" fill="#475569">If-None-Match: v3</text>
+
+    <path d="M300 220 h46" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M336 212 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="362" y="120" width="250" height="200" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="487" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">API compares</text>
+    <text x="487" y="215" text-anchor="middle" font-size="14" fill="#1d4ed8">Current ETag is v3</text>
+    <text x="487" y="245" text-anchor="middle" font-size="14" fill="#1e40af">or a newer version</text>
+
+    <path d="M626 220 h46" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M662 212 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="688" y="110" width="230" height="100" rx="14" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="803" y="152" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">304 Not Modified</text>
+    <text x="803" y="180" text-anchor="middle" font-size="13" fill="#166534">Reuse the cached ticket</text>
+
+    <rect x="688" y="230" width="230" height="100" rx="14" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="803" y="272" text-anchor="middle" font-size="16" font-weight="700" fill="#9a3412">200 OK</text>
+    <text x="803" y="300" text-anchor="middle" font-size="13" fill="#c2410c">New JSON and ETag v4</text>
+
+    <rect x="950" y="120" width="214" height="200" rx="16" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="1057" y="185" text-anchor="middle" font-size="18" font-weight="700" fill="#5b21b6">Why it matters</text>
+    <text x="1057" y="225" text-anchor="middle" font-size="14" fill="#6d28d9">Less payload</text>
+    <text x="1057" y="255" text-anchor="middle" font-size="14" fill="#5b21b6">Same fresh data</text>
+  </g>
+</svg>

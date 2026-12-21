@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">Network category overview</title>
+  <desc id="desc">HTTP carries the request and response. TLS encrypts that conversation on the way.</desc>
+  <rect width="1200" height="420" fill="#ffffff"/>
+  <text x="48" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">Network: how the call travels</text>
+  <text x="48" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">Study HTTP first, then TLS. The request path starts only after the message arrives.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="48" y="130" width="330" height="200" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="213" y="185" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Client</text>
+    <text x="213" y="230" text-anchor="middle" font-size="15" fill="#1d4ed8">Method, URL, headers</text>
+    <text x="213" y="262" text-anchor="middle" font-size="15" fill="#1d4ed8">JSON body</text>
+
+    <path d="M390 230 h70" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M450 223 l12 7 -12 7" fill="#94a3b8"/>
+    <text x="425" y="210" text-anchor="middle" font-size="13" fill="#475569">HTTPS</text>
+
+    <rect x="472" y="130" width="330" height="200" rx="16" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="637" y="185" text-anchor="middle" font-size="20" font-weight="700" fill="#9a3412">TLS</text>
+    <text x="637" y="230" text-anchor="middle" font-size="15" fill="#c2410c">Certificate check</text>
+    <text x="637" y="262" text-anchor="middle" font-size="15" fill="#c2410c">Encrypted session</text>
+
+    <path d="M814 230 h70" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M874 223 l12 7 -12 7" fill="#94a3b8"/>
+
+    <rect x="896" y="130" width="256" height="200" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="1024" y="185" text-anchor="middle" font-size="20" font-weight="700" fill="#14532d">Backend</text>
+    <text x="1024" y="230" text-anchor="middle" font-size="15" fill="#166534">Read HTTP request</text>
+    <text x="1024" y="262" text-anchor="middle" font-size="15" fill="#166534">Return status + body</text>
+
+    <text x="48" y="380" font-size="16" fill="#334155">HTTP is the language of the call. TLS is the locked envelope that carries it.</text>
+  </g>
+</svg>

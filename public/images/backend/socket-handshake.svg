@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">WebSocket handshake and live messages</title>
+  <desc id="desc">The client starts with HTTP, upgrades to WebSocket, then both sides exchange messages and heartbeats.</desc>
+  <rect width="1200" height="400" fill="#ffffff"/>
+  <text x="40" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">A socket starts as HTTP, then stays open</text>
+  <text x="40" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">Authenticate during the upgrade. After that, messages and heartbeats travel on the same connection.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="36" y="120" width="250" height="200" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="161" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">1. HTTP upgrade</text>
+    <text x="161" y="215" text-anchor="middle" font-size="14" fill="#334155">GET /live</text>
+    <text x="161" y="245" text-anchor="middle" font-size="14" fill="#475569">Authorization header</text>
+
+    <path d="M300 220 h40" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M330 212 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="356" y="120" width="230" height="200" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="471" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">2. 101 Switching</text>
+    <text x="471" y="215" text-anchor="middle" font-size="14" fill="#1d4ed8">Token accepted</text>
+    <text x="471" y="245" text-anchor="middle" font-size="14" fill="#1e40af">or connection refused</text>
+
+    <path d="M600 220 h40" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M630 212 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="656" y="120" width="240" height="200" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="776" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#14532d">3. Live messages</text>
+    <text x="776" y="215" text-anchor="middle" font-size="14" fill="#166534">ticket.updated</text>
+    <text x="776" y="245" text-anchor="middle" font-size="14" fill="#15803d">Client can also send</text>
+
+    <path d="M910 220 h40" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M940 212 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="966" y="120" width="198" height="200" rx="16" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="1065" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#9a3412">4. Heartbeat</text>
+    <text x="1065" y="215" text-anchor="middle" font-size="14" fill="#c2410c">Ping and pong</text>
+    <text x="1065" y="245" text-anchor="middle" font-size="14" fill="#9a3412">Close dead sockets</text>
+  </g>
+</svg>

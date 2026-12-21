@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">Choosing an API authentication method</title>
+  <desc id="desc">Choose session cookies, bearer tokens, OAuth, OIDC, SSO, or API keys based on the caller.</desc>
+  <rect width="1200" height="620" fill="#ffffff"/>
+  <text x="48" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700" fill="#0f172a">Choose the method by caller</text>
+  <text x="48" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#64748b">The wrong method is usually a mismatch between who is calling and how the secret is stored.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="48" y="120" width="1104" height="70" rx="14" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="72" y="162" font-size="18" font-weight="700" fill="#9a3412">Same-site web app</text>
+    <text x="360" y="162" font-size="18" fill="#9a3412">Session cookie, httpOnly and Secure</text>
+
+    <rect x="48" y="206" width="1104" height="70" rx="14" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="72" y="248" font-size="18" font-weight="700" fill="#14532d">SPA, mobile, or public API</text>
+    <text x="360" y="248" font-size="18" fill="#166534">Short-lived Bearer token, often a JWT</text>
+
+    <rect x="48" y="292" width="1104" height="70" rx="14" fill="#ecfeff" stroke="#67e8f9"/>
+    <text x="72" y="334" font-size="18" font-weight="700" fill="#155e75">Third-party app needs user data</text>
+    <text x="360" y="334" font-size="18" fill="#0e7490">OAuth 2.0 scopes and access tokens</text>
+
+    <rect x="48" y="378" width="1104" height="70" rx="14" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="72" y="420" font-size="18" font-weight="700" fill="#14532d">Login with Google or company IdP</text>
+    <text x="360" y="420" font-size="18" fill="#166534">OpenID Connect, often as SSO</text>
+
+    <rect x="48" y="464" width="1104" height="70" rx="14" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="72" y="506" font-size="18" font-weight="700" fill="#92400e">Server-to-server job</text>
+    <text x="360" y="506" font-size="18" fill="#78350f">API key or OAuth client credentials</text>
+  </g>
+</svg>

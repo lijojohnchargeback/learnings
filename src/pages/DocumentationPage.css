@@ -321,6 +321,36 @@
     object-position: center;
 }
 
+.documentation-page.doc-backend .doc-content-wrapper {
+    max-width: none;
+    padding: 2rem 1.5rem 4rem;
+}
+
+.documentation-page.doc-backend .doc-header-glass {
+    padding: 1.25rem 1.25rem 3rem;
+}
+
+.documentation-page.doc-backend .doc-hero-cover {
+    margin: 0 0 1.25rem;
+    overflow: hidden;
+    max-height: none;
+}
+
+.documentation-page.doc-backend .doc-hero-cover img {
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+    height: auto;
+    object-fit: contain;
+}
+
+.documentation-page.doc-backend .doc-hero-caption {
+    margin: 0.7rem 0.9rem 0.9rem;
+    font-size: 0.92rem;
+    color: #64748b;
+    text-align: center;
+}
+
 .doc-title-large {
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 3rem;
@@ -558,6 +588,18 @@
 }
 
 /* Tables */
+.doc-content-body .table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+    margin: 2rem 0;
+}
+
+.doc-content-body .table-scroll table {
+    margin: 0;
+    min-width: 36rem;
+}
+
 .doc-content-body table {
     width: 100%;
     border-collapse: separate;
@@ -1990,6 +2032,133 @@
     font-weight: 500;
 }
 
+.doc-content-body #website-works .illustration.full-flow {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.doc-content-body #website-works .illustration.full-flow img {
+    max-width: none;
+    width: 1400px;
+}
+
+@media (max-width: 1280px) {
+    .documentation-page.doc-backend .doc-content-wrapper {
+        padding: 1.5rem 1rem 3rem;
+    }
+
+    .documentation-page.doc-backend .doc-header-glass {
+        padding: 1rem 1rem 2rem;
+    }
+
+    .documentation-page.doc-backend .doc-hero-cover img {
+        width: 100%;
+        max-width: 100%;
+        max-height: none;
+    }
+
+    .doc-content-body #study-path .illustration,
+    .doc-content-body #website-works .illustration,
+    .doc-content-body #from-api .illustration,
+    .doc-content-body #api-design .illustration,
+    .doc-content-body #rest-api .illustration,
+    .doc-content-body #graphql .illustration,
+    .doc-content-body #grpc .illustration,
+    .doc-content-body #api-events .illustration,
+    .doc-content-body #sockets .illustration,
+    .doc-content-body #webhooks .illustration,
+    .doc-content-body #api-map .illustration,
+    .doc-content-body #routing .illustration,
+    .doc-content-body #serialization .illustration,
+    .doc-content-body #validation .illustration,
+    .doc-content-body #middleware-flow .illustration,
+    .doc-content-body #error-handling .illustration,
+    .doc-content-body #network .illustration,
+    .doc-content-body #proxies-lb .illustration,
+    .doc-content-body #scale-path .illustration,
+    .doc-content-body #devops .illustration,
+    .doc-content-body #deploy-strategies .illustration,
+    .doc-content-body #request-path .illustration,
+    .doc-content-body #identity .illustration,
+    .doc-content-body #data-scale .illustration,
+    .doc-content-body #principles .illustration,
+    .doc-content-body #runtime-qualities .illustration,
+    .doc-content-body #reliable .illustration,
+    .doc-content-body #scalable .illustration,
+    .doc-content-body #efficient .illustration,
+    .doc-content-body #monitorable .illustration,
+    .doc-content-body #protection-qualities .illustration,
+    .doc-content-body #secure .illustration,
+    .doc-content-body #compliant .illustration,
+    .doc-content-body #engineering-qualities .illustration,
+    .doc-content-body #maintainable .illustration,
+    .doc-content-body #testable .illustration,
+    .doc-content-body #extensible .illustration,
+    .doc-content-body #documented .illustration,
+    .doc-content-body #rate-limiting .illustration,
+    .doc-content-body #observability .illustration,
+    .doc-content-body #iam-acronyms .illustration,
+    .doc-content-body #api-auth-methods .illustration {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 0.85rem;
+    }
+
+    .doc-content-body #website-works .illustration img {
+        max-width: none;
+        width: 1100px;
+    }
+
+    .doc-content-body #website-works .illustration.full-flow img {
+        width: 1400px;
+    }
+
+    .doc-content-body #study-path .illustration img,
+    .doc-content-body #from-api .illustration img,
+    .doc-content-body #api-design .illustration img,
+    .doc-content-body #rest-api .illustration img,
+    .doc-content-body #graphql .illustration img,
+    .doc-content-body #grpc .illustration img,
+    .doc-content-body #api-events .illustration img,
+    .doc-content-body #sockets .illustration img,
+    .doc-content-body #webhooks .illustration img,
+    .doc-content-body #api-map .illustration img,
+    .doc-content-body #routing .illustration img,
+    .doc-content-body #serialization .illustration img,
+    .doc-content-body #validation .illustration img,
+    .doc-content-body #middleware-flow .illustration img,
+    .doc-content-body #error-handling .illustration img,
+    .doc-content-body #network .illustration img,
+    .doc-content-body #proxies-lb .illustration img,
+    .doc-content-body #scale-path .illustration img,
+    .doc-content-body #devops .illustration img,
+    .doc-content-body #deploy-strategies .illustration img,
+    .doc-content-body #request-path .illustration img,
+    .doc-content-body #identity .illustration img,
+    .doc-content-body #data-scale .illustration img,
+    .doc-content-body #principles .illustration img,
+    .doc-content-body #runtime-qualities .illustration img,
+    .doc-content-body #reliable .illustration img,
+    .doc-content-body #scalable .illustration img,
+    .doc-content-body #efficient .illustration img,
+    .doc-content-body #monitorable .illustration img,
+    .doc-content-body #protection-qualities .illustration img,
+    .doc-content-body #secure .illustration img,
+    .doc-content-body #compliant .illustration img,
+    .doc-content-body #engineering-qualities .illustration img,
+    .doc-content-body #maintainable .illustration img,
+    .doc-content-body #testable .illustration img,
+    .doc-content-body #extensible .illustration img,
+    .doc-content-body #documented .illustration img,
+    .doc-content-body #rate-limiting .illustration img,
+    .doc-content-body #observability .illustration img,
+    .doc-content-body #iam-acronyms .illustration img,
+    .doc-content-body #api-auth-methods .illustration img {
+        max-width: none;
+        width: 860px;
+    }
+}
+
 .doc-content-body .diagram-box {
     background: #0f172a;
     color: #cbd5e1;
@@ -2321,6 +2490,20 @@
 
     .doc-hero-cover img {
         max-height: 220px;
+    }
+
+    .documentation-page.doc-backend .doc-content-wrapper {
+        padding: 1rem 0.75rem 2.5rem;
+    }
+
+    .documentation-page.doc-backend .doc-header-glass {
+        padding: 0.75rem;
+    }
+
+    .documentation-page.doc-backend .doc-hero-cover img {
+        width: 100%;
+        max-width: 100%;
+        max-height: none;
     }
 
     .doc-content-body section {

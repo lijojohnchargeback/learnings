@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">REST request and response</title>
+  <desc id="desc">A REST client sends an HTTP method and resource path, and the API returns a status and JSON representation.</desc>
+  <rect width="1200" height="420" fill="#ffffff"/>
+  <text x="40" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">REST: one resource, one HTTP call</text>
+  <text x="40" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">The URL names the thing. The method says what to do. The status says what happened.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="36" y="120" width="250" height="210" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="161" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Client</text>
+    <text x="161" y="215" text-anchor="middle" font-size="14" fill="#334155">GET /v1/tickets/42</text>
+    <text x="161" y="245" text-anchor="middle" font-size="14" fill="#475569">Accept: application/json</text>
+    <text x="161" y="275" text-anchor="middle" font-size="14" fill="#475569">Authorization header</text>
+
+    <path d="M300 220 h50" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M340 212 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="366" y="120" width="250" height="210" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="491" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">REST API</text>
+    <text x="491" y="215" text-anchor="middle" font-size="14" fill="#1d4ed8">Match resource</text>
+    <text x="491" y="245" text-anchor="middle" font-size="14" fill="#1e40af">Auth and load ticket</text>
+    <text x="491" y="275" text-anchor="middle" font-size="14" fill="#1e40af">Stateless request</text>
+
+    <path d="M630 220 h50" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M670 212 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="696" y="120" width="200" height="210" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="796" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#14532d">Database</text>
+    <text x="796" y="215" text-anchor="middle" font-size="14" fill="#166534">Source of truth</text>
+    <text x="796" y="245" text-anchor="middle" font-size="14" fill="#15803d">Ticket 42</text>
+
+    <path d="M910 220 h40" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M940 212 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="968" y="120" width="196" height="210" rx="16" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="1066" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#9a3412">Response</text>
+    <text x="1066" y="215" text-anchor="middle" font-size="14" fill="#c2410c">200 OK</text>
+    <text x="1066" y="245" text-anchor="middle" font-size="14" fill="#9a3412">JSON ticket</text>
+    <text x="1066" y="275" text-anchor="middle" font-size="14" fill="#9a3412">or 404</text>
+
+    <text x="40" y="370" font-size="16" fill="#334155">Each REST call stands alone. The server does not need the previous request to understand this one.</text>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">How MFA is used</title>
+  <desc id="desc">MFA is used on the login screen after the password, and again for admin actions.</desc>
+  <rect width="1200" height="500" fill="#ffffff"/>
+  <text x="48" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">How MFA is used</text>
+  <text x="48" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">Where: the login screen, and again before a sensitive admin action.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="48" y="120" width="250" height="260" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="173" y="170" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">1. Password</text>
+    <rect x="83" y="200" width="180" height="36" rx="8" fill="#fff" stroke="#93c5fd"/>
+    <text x="173" y="224" text-anchor="middle" font-size="14" fill="#64748b">••••••••</text>
+    <text x="173" y="280" text-anchor="middle" font-size="15" fill="#1e40af">Something you know</text>
+    <text x="173" y="320" text-anchor="middle" font-size="14" fill="#334155">Password is only</text>
+    <text x="173" y="342" text-anchor="middle" font-size="14" fill="#334155">the first proof</text>
+
+    <path d="M310 250 h36" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M338 243 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="350" y="120" width="250" height="260" rx="16" fill="#f0fdfa" stroke="#5eead4"/>
+    <text x="475" y="170" text-anchor="middle" font-size="18" font-weight="700" fill="#115e59">2. Second factor</text>
+    <text x="475" y="220" text-anchor="middle" font-size="28" font-weight="700" fill="#0f766e">482 193</text>
+    <text x="475" y="270" text-anchor="middle" font-size="15" fill="#0f766e">Authenticator app</text>
+    <text x="475" y="310" text-anchor="middle" font-size="14" fill="#134e4a">or a passkey / hardware key</text>
+
+    <path d="M612 250 h36" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M640 243 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="652" y="120" width="230" height="260" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="767" y="200" text-anchor="middle" font-size="18" font-weight="700" fill="#14532d">3. Login succeeds</text>
+    <text x="767" y="240" text-anchor="middle" font-size="15" fill="#166534">Identity is proved</text>
+    <text x="767" y="280" text-anchor="middle" font-size="14" fill="#15803d">App can start a session</text>
+
+    <rect x="910" y="120" width="242" height="260" rx="16" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="1031" y="180" text-anchor="middle" font-size="18" font-weight="700" fill="#9f1239">Also used later</text>
+    <text x="1031" y="230" text-anchor="middle" font-size="15" fill="#be123c">Admin opens production</text>
+    <text x="1031" y="262" text-anchor="middle" font-size="15" fill="#be123c">MFA is asked again</text>
+    <text x="1031" y="310" text-anchor="middle" font-size="14" fill="#9f1239">This is step-up MFA</text>
+  </g>
+</svg>

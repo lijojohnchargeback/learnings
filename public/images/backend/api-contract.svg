@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Anatomy of an API contract</title>
+  <desc id="desc">A client sends method, path, headers, and body. The API returns a status, headers, and a stable JSON body.</desc>
+  <rect width="1200" height="520" fill="#ffffff"/>
+  <text x="40" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">The API contract is the agreement</text>
+  <text x="40" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">Design both sides: what the caller sends, and what the API always returns.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="36" y="110" width="520" height="340" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="296" y="150" text-anchor="middle" font-size="20" font-weight="700" fill="#1e3a8a">Request</text>
+    <text x="70" y="195" font-size="16" fill="#1d4ed8">Method + path</text>
+    <text x="300" y="195" font-size="15" fill="#1e40af">POST /v1/tickets</text>
+    <text x="70" y="235" font-size="16" fill="#1d4ed8">Headers</text>
+    <text x="300" y="235" font-size="15" fill="#1e40af">Authorization, Content-Type</text>
+    <text x="70" y="275" font-size="16" fill="#1d4ed8">Idempotency-Key</text>
+    <text x="300" y="275" font-size="15" fill="#1e40af">Safe retry for creates</text>
+    <text x="70" y="315" font-size="16" fill="#1d4ed8">Query</text>
+    <text x="300" y="315" font-size="15" fill="#1e40af">page, limit, sort, filter</text>
+    <text x="70" y="355" font-size="16" fill="#1d4ed8">Body</text>
+    <text x="300" y="355" font-size="15" fill="#1e40af">JSON the server validates</text>
+    <text x="70" y="405" font-size="14" fill="#334155">Unknown fields should be rejected or ignored on purpose.</text>
+
+    <path d="M572 270 h56" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M618 262 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="644" y="110" width="520" height="340" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="904" y="150" text-anchor="middle" font-size="20" font-weight="700" fill="#14532d">Response</text>
+    <text x="678" y="195" font-size="16" fill="#166534">Status</text>
+    <text x="860" y="195" font-size="15" fill="#15803d">201, 400, 401, 404, 409, 429</text>
+    <text x="678" y="235" font-size="16" fill="#166534">Headers</text>
+    <text x="860" y="235" font-size="15" fill="#15803d">Content-Type, request id</text>
+    <text x="678" y="275" font-size="16" fill="#166534">Success body</text>
+    <text x="860" y="275" font-size="15" fill="#15803d">Stable field names and types</text>
+    <text x="678" y="315" font-size="16" fill="#166534">Error body</text>
+    <text x="860" y="315" font-size="15" fill="#15803d">code, message, requestId</text>
+    <text x="678" y="355" font-size="16" fill="#166534">List body</text>
+    <text x="860" y="355" font-size="15" fill="#15803d">data plus pagination</text>
+    <text x="678" y="405" font-size="14" fill="#334155">Clients should not parse free-text messages.</text>
+  </g>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
+  <title id="title">OAuth, SAML, and JWT</title>
+  <desc id="desc">OAuth delegates access, SAML federates enterprise login, and JWT carries a signed token.</desc>
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <text x="48" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700" fill="#0f172a">OAuth, SAML, and JWT</text>
+  <text x="48" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#64748b">Two federation styles, plus the token format many APIs actually receive.</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="40" y="120" width="360" height="380" rx="20" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="220" y="165" text-anchor="middle" font-size="24" font-weight="700" fill="#9a3412">OAuth 2.0</text>
+    <text x="220" y="195" text-anchor="middle" font-size="15" fill="#c2410c">Delegated authorization</text>
+    <rect x="80" y="220" width="280" height="42" rx="10" fill="#fff" stroke="#fdba74"/>
+    <text x="220" y="247" text-anchor="middle" font-size="15" fill="#7c2d12">User consents</text>
+    <rect x="80" y="276" width="280" height="42" rx="10" fill="#fff" stroke="#fdba74"/>
+    <text x="220" y="303" text-anchor="middle" font-size="15" fill="#7c2d12">App gets an access token</text>
+    <rect x="80" y="332" width="280" height="42" rx="10" fill="#fff" stroke="#fdba74"/>
+    <text x="220" y="359" text-anchor="middle" font-size="15" fill="#7c2d12">API checks scopes</text>
+    <text x="220" y="420" text-anchor="middle" font-size="15" fill="#9a3412">Password stays with the user</text>
+    <text x="220" y="450" text-anchor="middle" font-size="15" fill="#9a3412">OIDC adds login identity</text>
+
+    <rect x="420" y="120" width="360" height="380" rx="20" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="600" y="165" text-anchor="middle" font-size="24" font-weight="700" fill="#1e3a8a">SAML 2.0</text>
+    <text x="600" y="195" text-anchor="middle" font-size="15" fill="#1d4ed8">Enterprise SSO federation</text>
+    <rect x="460" y="220" width="280" height="42" rx="10" fill="#fff" stroke="#93c5fd"/>
+    <text x="600" y="247" text-anchor="middle" font-size="15" fill="#1e3a8a">IdP authenticates the user</text>
+    <rect x="460" y="276" width="280" height="42" rx="10" fill="#fff" stroke="#93c5fd"/>
+    <text x="600" y="303" text-anchor="middle" font-size="15" fill="#1e3a8a">Signed XML assertion</text>
+    <rect x="460" y="332" width="280" height="42" rx="10" fill="#fff" stroke="#93c5fd"/>
+    <text x="600" y="359" text-anchor="middle" font-size="15" fill="#1e3a8a">App starts a local session</text>
+    <text x="600" y="420" text-anchor="middle" font-size="15" fill="#1e40af">Verify signature, audience,</text>
+    <text x="600" y="450" text-anchor="middle" font-size="15" fill="#1e40af">and assertion timestamps</text>
+
+    <rect x="800" y="120" width="360" height="380" rx="20" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="980" y="165" text-anchor="middle" font-size="24" font-weight="700" fill="#14532d">JWT</text>
+    <text x="980" y="195" text-anchor="middle" font-size="15" fill="#15803d">Signed token the API verifies</text>
+    <rect x="840" y="230" width="90" height="54" rx="10" fill="#dcfce7"/>
+    <text x="885" y="263" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">Header</text>
+    <rect x="940" y="230" width="90" height="54" rx="10" fill="#bbf7d0"/>
+    <text x="985" y="263" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">Payload</text>
+    <rect x="1040" y="230" width="90" height="54" rx="10" fill="#86efac"/>
+    <text x="1085" y="263" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">Signature</text>
+    <text x="980" y="330" text-anchor="middle" font-size="15" fill="#166534">API verifies the signature</text>
+    <text x="980" y="360" text-anchor="middle" font-size="15" fill="#166534">and checks exp, iss, aud</text>
+    <text x="980" y="420" text-anchor="middle" font-size="15" fill="#14532d">Payload is readable.</text>
+    <text x="980" y="450" text-anchor="middle" font-size="15" fill="#14532d">Never put secrets in it.</text>
+  </g>
+</svg>

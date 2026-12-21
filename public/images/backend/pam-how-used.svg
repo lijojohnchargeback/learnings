@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">How PAM is used</title>
+  <desc id="desc">PAM is used when an admin needs temporary powerful access to production systems.</desc>
+  <rect width="1200" height="500" fill="#ffffff"/>
+  <text x="48" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">How PAM is used</text>
+  <text x="48" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">Where: production admin work — database, cloud console, SSH, deploy keys.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="40" y="130" width="250" height="240" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="165" y="200" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Admin needs</text>
+    <text x="165" y="230" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">prod database</text>
+    <text x="165" y="280" text-anchor="middle" font-size="14" fill="#475569">No standing admin password</text>
+
+    <path d="M302 250 h32" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M326 243 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="338" y="130" width="250" height="240" rx="16" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="463" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#9f1239">PAM request</text>
+    <text x="463" y="230" text-anchor="middle" font-size="15" fill="#be123c">Reason + MFA</text>
+    <text x="463" y="270" text-anchor="middle" font-size="14" fill="#9f1239">Manager approves</text>
+
+    <path d="M600 250 h32" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M624 243 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="636" y="130" width="250" height="240" rx="16" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="761" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#9a3412">Just-in-time access</text>
+    <text x="761" y="230" text-anchor="middle" font-size="15" fill="#c2410c">Vault releases secret</text>
+    <text x="761" y="270" text-anchor="middle" font-size="14" fill="#9a3412">Valid for 1 hour</text>
+
+    <path d="M898 250 h32" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M922 243 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="934" y="130" width="226" height="240" rx="16" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="1047" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#5b21b6">After the hour</text>
+    <text x="1047" y="230" text-anchor="middle" font-size="15" fill="#6d28d9">Access expires</text>
+    <text x="1047" y="270" text-anchor="middle" font-size="14" fill="#6d28d9">Session is recorded</text>
+
+    <text x="48" y="430" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#334155">Used by ops and security teams so powerful access is temporary, approved, and auditable.</text>
+  </g>
+</svg>

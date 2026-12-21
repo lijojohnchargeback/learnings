@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">How reliability is used</title>
+  <desc id="desc">When one API server fails, the load balancer sends traffic to a healthy server and the database replica stays available.</desc>
+  <rect width="1200" height="500" fill="#ffffff"/>
+  <text x="48" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">How reliability is used</text>
+  <text x="48" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">Where: load balancer, app servers, database, and background jobs.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="40" y="130" width="240" height="230" rx="16" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="160" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#9f1239">Server A fails</text>
+    <text x="160" y="230" text-anchor="middle" font-size="15" fill="#be123c">Health check fails</text>
+    <text x="160" y="270" text-anchor="middle" font-size="14" fill="#9f1239">In-flight request times out</text>
+
+    <path d="M292 245 h36" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M320 238 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="336" y="130" width="250" height="230" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="461" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">Load balancer</text>
+    <text x="461" y="230" text-anchor="middle" font-size="15" fill="#1d4ed8">Stops sending to A</text>
+    <text x="461" y="270" text-anchor="middle" font-size="14" fill="#1e40af">Client retries safely</text>
+
+    <path d="M598 245 h36" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M626 238 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="642" y="130" width="240" height="230" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="762" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#14532d">Server B answers</text>
+    <text x="762" y="230" text-anchor="middle" font-size="15" fill="#166534">Same API, healthy node</text>
+    <text x="762" y="270" text-anchor="middle" font-size="14" fill="#15803d">User still gets tickets</text>
+
+    <rect x="910" y="130" width="250" height="230" rx="16" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="1035" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#5b21b6">Data stays intact</text>
+    <text x="1035" y="230" text-anchor="middle" font-size="15" fill="#6d28d9">Transaction commits once</text>
+    <text x="1035" y="270" text-anchor="middle" font-size="14" fill="#6d28d9">Replica can take over</text>
+
+    <text x="48" y="420" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#334155">Reliability means the user still gets a correct answer when a machine, network hop, or dependency fails.</text>
+  </g>
+</svg>

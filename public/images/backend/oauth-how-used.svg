@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">How OAuth is used</title>
+  <desc id="desc">OAuth is used when a third-party app asks the user for limited API access and then calls the API with a token.</desc>
+  <rect width="1200" height="520" fill="#ffffff"/>
+  <text x="48" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">How OAuth is used</text>
+  <text x="48" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">Where: a consent screen, then the API. Example: a calendar app wants to read your events.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="36" y="130" width="210" height="250" rx="16" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="141" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#9a3412">1. Calendar app</text>
+    <text x="141" y="230" text-anchor="middle" font-size="15" fill="#9a3412">Asks to read events</text>
+    <text x="141" y="270" text-anchor="middle" font-size="14" fill="#c2410c">Does not ask for</text>
+    <text x="141" y="292" text-anchor="middle" font-size="14" fill="#c2410c">your Google password</text>
+
+    <path d="M256 255 h28" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M276 248 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="288" y="130" width="230" height="250" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="403" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">2. Consent screen</text>
+    <text x="403" y="230" text-anchor="middle" font-size="15" fill="#1d4ed8">You approve</text>
+    <text x="403" y="258" text-anchor="middle" font-size="15" fill="#1d4ed8">read:calendar</text>
+    <text x="403" y="300" text-anchor="middle" font-size="14" fill="#1e40af">Google is the</text>
+    <text x="403" y="322" text-anchor="middle" font-size="14" fill="#1e40af">authorization server</text>
+
+    <path d="M528 255 h28" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M548 248 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="560" y="130" width="230" height="250" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="675" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#14532d">3. Access token</text>
+    <text x="675" y="230" text-anchor="middle" font-size="15" fill="#166534">App stores a token</text>
+    <text x="675" y="258" text-anchor="middle" font-size="15" fill="#166534">with that scope only</text>
+    <text x="675" y="300" text-anchor="middle" font-size="14" fill="#15803d">Refresh token renews it</text>
+
+    <path d="M800 255 h28" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M820 248 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="832" y="130" width="330" height="250" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="997" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">4. Calendar API</text>
+    <text x="997" y="230" text-anchor="middle" font-size="15" fill="#334155">Checks the token and scope</text>
+    <text x="997" y="270" text-anchor="middle" font-size="15" fill="#334155">Returns events</text>
+    <text x="997" y="310" text-anchor="middle" font-size="14" fill="#475569">Never sees your password</text>
+
+    <text x="48" y="450" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#334155">Used whenever one app needs limited access to another app’s API on behalf of a user.</text>
+  </g>
+</svg>

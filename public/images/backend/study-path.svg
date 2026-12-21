@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">Study path starting from the API</title>
+  <desc id="desc">API engineers start with the API, then identity, data, networking, scale, DevOps, operate, and qualities.</desc>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="48" y="48" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">Start from the API, then walk outward</text>
+  <text x="48" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">This order assumes you already know endpoints, JSON, and status codes.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="36" y="110" width="270" height="180" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="171" y="155" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">1. Start from the API</text>
+    <text x="171" y="190" text-anchor="middle" font-size="14" fill="#1d4ed8">The call you already know</text>
+    <text x="171" y="216" text-anchor="middle" font-size="14" fill="#1d4ed8">Map of the system</text>
+
+    <rect x="322" y="110" width="270" height="180" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="457" y="155" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">2. The API</text>
+    <text x="457" y="190" text-anchor="middle" font-size="14" fill="#166534">REST, routing, validation</text>
+    <text x="457" y="216" text-anchor="middle" font-size="14" fill="#166534">Errors and rate limits</text>
+
+    <rect x="608" y="110" width="270" height="180" rx="16" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="743" y="155" text-anchor="middle" font-size="16" font-weight="700" fill="#9f1239">3. Identity</text>
+    <text x="743" y="190" text-anchor="middle" font-size="14" fill="#be123c">Who called</text>
+    <text x="743" y="216" text-anchor="middle" font-size="14" fill="#be123c">What they may do</text>
+
+    <rect x="894" y="110" width="270" height="180" rx="16" fill="#ecfeff" stroke="#67e8f9"/>
+    <text x="1029" y="155" text-anchor="middle" font-size="16" font-weight="700" fill="#155e75">4. Behind the API</text>
+    <text x="1029" y="190" text-anchor="middle" font-size="14" fill="#0e7490">Database and cache</text>
+    <text x="1029" y="216" text-anchor="middle" font-size="14" fill="#0e7490">Jobs and search</text>
+
+    <rect x="36" y="320" width="270" height="180" rx="16" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="171" y="365" text-anchor="middle" font-size="16" font-weight="700" fill="#9a3412">5. Networking</text>
+    <text x="171" y="400" text-anchor="middle" font-size="14" fill="#c2410c">DNS, TCP, TLS</text>
+    <text x="171" y="426" text-anchor="middle" font-size="14" fill="#c2410c">Proxies and timeouts</text>
+
+    <rect x="322" y="320" width="270" height="180" rx="16" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="457" y="365" text-anchor="middle" font-size="16" font-weight="700" fill="#5b21b6">6. How it scales</text>
+    <text x="457" y="400" text-anchor="middle" font-size="14" fill="#6d28d9">One server to many</text>
+    <text x="457" y="426" text-anchor="middle" font-size="14" fill="#6d28d9">Reads, writes, queues</text>
+
+    <rect x="608" y="320" width="270" height="180" rx="16" fill="#f0fdfa" stroke="#5eead4"/>
+    <text x="743" y="365" text-anchor="middle" font-size="16" font-weight="700" fill="#115e59">7. DevOps</text>
+    <text x="743" y="400" text-anchor="middle" font-size="14" fill="#0f766e">CI/CD and deploys</text>
+    <text x="743" y="426" text-anchor="middle" font-size="14" fill="#0f766e">Health and rollback</text>
+
+    <rect x="894" y="320" width="270" height="180" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="1029" y="365" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">8. Operate and review</text>
+    <text x="1029" y="400" text-anchor="middle" font-size="14" fill="#334155">Observability</text>
+    <text x="1029" y="426" text-anchor="middle" font-size="14" fill="#334155">Quality checklist</text>
+  </g>
+</svg>

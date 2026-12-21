@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">Engineering qualities as a change loop</title>
+  <desc id="desc">A change moves through maintainable code, tests, documentation, and a clear extension point before release.</desc>
+  <rect width="1200" height="500" fill="#ffffff"/>
+  <text x="48" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">How a safe change moves</text>
+  <text x="48" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">Where: pull request, CI pipeline, API docs, and the module boundary.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="40" y="140" width="250" height="220" rx="16" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="165" y="200" text-anchor="middle" font-size="18" font-weight="700" fill="#5b21b6">Maintainable</text>
+    <text x="165" y="240" text-anchor="middle" font-size="15" fill="#6d28d9">Change one module</text>
+    <text x="165" y="275" text-anchor="middle" font-size="14" fill="#6d28d9">Same style and names</text>
+
+    <path d="M302 250 h32" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M326 243 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="342" y="140" width="250" height="220" rx="16" fill="#fdf2f8" stroke="#f9a8d4"/>
+    <text x="467" y="200" text-anchor="middle" font-size="18" font-weight="700" fill="#9d174d">Testable</text>
+    <text x="467" y="240" text-anchor="middle" font-size="15" fill="#be185d">Unit + API tests</text>
+    <text x="467" y="275" text-anchor="middle" font-size="14" fill="#9d174d">CI blocks a bad merge</text>
+
+    <path d="M604 250 h32" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M628 243 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="644" y="140" width="250" height="220" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="769" y="200" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">Extensible</text>
+    <text x="769" y="240" text-anchor="middle" font-size="15" fill="#1d4ed8">New feature plugs in</text>
+    <text x="769" y="275" text-anchor="middle" font-size="14" fill="#1e40af">Old clients keep working</text>
+
+    <path d="M906 250 h32" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M930 243 l10 7 -10 7" fill="#94a3b8"/>
+
+    <rect x="946" y="140" width="214" height="220" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="1053" y="200" text-anchor="middle" font-size="18" font-weight="700" fill="#14532d">Documented</text>
+    <text x="1053" y="240" text-anchor="middle" font-size="15" fill="#166534">API and diagram</text>
+    <text x="1053" y="275" text-anchor="middle" font-size="14" fill="#15803d">updated with the change</text>
+
+    <text x="48" y="420" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#334155">These four qualities decide how fast the team can ship the next feature without breaking the last one.</text>
+  </g>
+</svg>

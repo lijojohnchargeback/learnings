@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+  <title id="title">GraphQL query asks for exact fields</title>
+  <desc id="desc">A client sends one GraphQL query and receives only the requested ticket, comments, and assignee fields.</desc>
+  <rect width="1200" height="460" fill="#ffffff"/>
+  <text x="40" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">GraphQL: the client names the fields</text>
+  <text x="40" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">One endpoint. The query shape decides the response shape.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="36" y="115" width="360" height="280" rx="16" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="216" y="155" text-anchor="middle" font-size="18" font-weight="700" fill="#5b21b6">Client query</text>
+    <text x="64" y="200" font-size="15" fill="#6d28d9">query {</text>
+    <text x="84" y="228" font-size="15" fill="#5b21b6">ticket(id: 42) {</text>
+    <text x="104" y="256" font-size="15" fill="#5b21b6">title</text>
+    <text x="104" y="284" font-size="15" fill="#5b21b6">assignee { name }</text>
+    <text x="104" y="312" font-size="15" fill="#5b21b6">comments { body }</text>
+    <text x="84" y="340" font-size="15" fill="#5b21b6">}</text>
+    <text x="64" y="368" font-size="15" fill="#6d28d9">}</text>
+
+    <path d="M412 250 h50" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M452 242 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="478" y="115" width="280" height="280" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="618" y="165" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">GraphQL server</text>
+    <text x="618" y="215" text-anchor="middle" font-size="14" fill="#1d4ed8">Validate query</text>
+    <text x="618" y="250" text-anchor="middle" font-size="14" fill="#1e40af">Resolve ticket</text>
+    <text x="618" y="285" text-anchor="middle" font-size="14" fill="#1e40af">Resolve assignee</text>
+    <text x="618" y="320" text-anchor="middle" font-size="14" fill="#1e40af">Resolve comments</text>
+
+    <path d="M774 250 h50" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M814 242 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="840" y="115" width="324" height="280" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="1002" y="165" text-anchor="middle" font-size="18" font-weight="700" fill="#14532d">Response data</text>
+    <text x="870" y="215" font-size="15" fill="#166534">title</text>
+    <text x="870" y="250" font-size="15" fill="#166534">assignee.name</text>
+    <text x="870" y="285" font-size="15" fill="#166534">comments.body</text>
+    <text x="870" y="335" font-size="14" fill="#334155">Unused fields are omitted.</text>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">Identity category overview</title>
+  <desc id="desc">Identity study moves from authentication and authorization to API auth methods and IAM acronyms.</desc>
+  <rect width="1200" height="420" fill="#ffffff"/>
+  <text x="48" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">Identity: who is calling, and what may they do</text>
+  <text x="48" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">Start with the two questions. Then learn the methods and the acronyms.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="48" y="130" width="340" height="200" rx="16" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="218" y="185" text-anchor="middle" font-size="18" font-weight="700" fill="#9f1239">1. Auth basics</text>
+    <text x="218" y="230" text-anchor="middle" font-size="15" fill="#be123c">Who are you?</text>
+    <text x="218" y="262" text-anchor="middle" font-size="15" fill="#be123c">What may you do?</text>
+
+    <rect x="430" y="130" width="340" height="200" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="600" y="185" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">2. API methods</text>
+    <text x="600" y="230" text-anchor="middle" font-size="15" fill="#1d4ed8">Key, session, JWT</text>
+    <text x="600" y="262" text-anchor="middle" font-size="15" fill="#1d4ed8">OAuth, OIDC, SSO</text>
+
+    <rect x="812" y="130" width="340" height="200" rx="16" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="982" y="185" text-anchor="middle" font-size="18" font-weight="700" fill="#5b21b6">3. IAM acronyms</text>
+    <text x="982" y="230" text-anchor="middle" font-size="15" fill="#6d28d9">MFA, SAML, RBAC</text>
+    <text x="982" y="262" text-anchor="middle" font-size="15" fill="#6d28d9">SCIM and PAM</text>
+
+    <text x="48" y="380" font-size="16" fill="#334155">A method proves identity. An acronym usually names the system that stores, syncs, or limits that identity.</text>
+  </g>
+</svg>

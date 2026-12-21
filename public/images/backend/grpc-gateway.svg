@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">API gateway translates JSON to gRPC</title>
+  <desc id="desc">A mobile app calls a JSON API. The gateway calls the ticket service over gRPC and maps the status back to HTTP.</desc>
+  <rect width="1200" height="400" fill="#ffffff"/>
+  <text x="40" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">Browsers usually meet gRPC through a gateway</text>
+  <text x="40" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#64748b">The app keeps HTTP and JSON. Internal services keep the typed gRPC contract.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="36" y="120" width="230" height="200" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="151" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Mobile app</text>
+    <text x="151" y="215" text-anchor="middle" font-size="14" fill="#334155">GET /v1/tickets/42</text>
+    <text x="151" y="245" text-anchor="middle" font-size="14" fill="#475569">JSON and bearer token</text>
+
+    <path d="M280 220 h40" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M310 212 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="336" y="120" width="250" height="200" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="461" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">API gateway</text>
+    <text x="461" y="215" text-anchor="middle" font-size="14" fill="#1d4ed8">Check the user</text>
+    <text x="461" y="245" text-anchor="middle" font-size="14" fill="#1e40af">Map HTTP to gRPC</text>
+
+    <path d="M600 220 h40" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M630 212 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="656" y="120" width="250" height="200" rx="16" fill="#ecfeff" stroke="#67e8f9"/>
+    <text x="781" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#155e75">Ticket service</text>
+    <text x="781" y="215" text-anchor="middle" font-size="14" fill="#0e7490">GetTicket(42)</text>
+    <text x="781" y="245" text-anchor="middle" font-size="14" fill="#155e75">OK or NOT_FOUND</text>
+
+    <path d="M920 220 h40" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M950 212 l12 8 -12 8" fill="#94a3b8"/>
+
+    <rect x="976" y="120" width="188" height="200" rx="16" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="1070" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#14532d">HTTP back</text>
+    <text x="1070" y="215" text-anchor="middle" font-size="14" fill="#166534">200 JSON</text>
+    <text x="1070" y="245" text-anchor="middle" font-size="14" fill="#15803d">or 404</text>
+  </g>
+</svg>
